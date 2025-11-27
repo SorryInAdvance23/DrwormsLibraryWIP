@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>DrWorm's Master Guide Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Crimson Tech – dark */
+      --bg: #0d0d0f;
+      --bg-elevated: #111116;
+      --panel: #1a1a1c;
+      --border: rgba(244, 63, 94, 0.45);  /* soft red border */
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --muted-soft: #d1d5db;
+      --accent: #c41414;                  /* main red */
+      --accent-soft: rgba(196, 20, 20, 0.15);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      --input-border: #4b5563;
+    }
+
+    :root[data-theme="light"] {
+      /* Light-ish variant still with red */
+      --bg: #f3f4f6;
+      --bg-elevated: #ffffff;
+      --panel: #ffffff;
+      --border: rgba(196, 20, 20, 0.35);
+      --text: #111827;
+      --muted: #6b7280;
+      --muted-soft: #4b5563;
+      --accent: #c41414;
+      --accent-soft: rgba(196, 20, 20, 0.08);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+      --input-border: rgba(148, 163, 184, 0.85);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: radial-gradient(circle at top, #16161d 0, var(--bg) 55%);
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      text-align: center;
+      padding: 2.2rem 1rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, #1f1f2a 0, var(--bg-elevated) 60%);
+      position: relative;
+    }
+    header h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    header h2 {
+      font-family: "Pacifico", "Brush Script MT", cursive;
+      font-size: 1.25rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(17,17,23,0.95);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .theme-toggle span.icon {
+      font-size: 0.9rem;
+    }
+
+    main {
+      padding: 2rem 1.5rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--panel);
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem 1.4rem;
+      margin-bottom: 1.6rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .panel p {
+      color: var(--muted-soft);
+      font-size: 0.94rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .flex-col {
+      flex: 1 1 260px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--input-border);
+      background: #111118;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    :root[data-theme="light"] input,
+    :root[data-theme="light"] select {
+      background: #f9fafb;
+    }
+    input::placeholder {
+      color: #6b7280;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(196, 20, 20, 0.4);
+    }
+
+    .guide-links a {
+      display: block;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: #111118;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+    .guide-links a:hover {
+      background: #1f1f24;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    :root[data-theme="light"] .guide-links a {
+      background: #f9fafb;
+    }
+    :root[data-theme="light"] .guide-links a:hover {
+      background: #fee2e2;
+    }
+
+    .results {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .result-item {
+      background: #111118;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      padding: 0.85rem 0.85rem 0.75rem;
+    }
+    .result-item h4 {
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+      color: var(--text);
+    }
+    .result-item small {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .result-item p {
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+      color: var(--muted-soft);
+    }
+
+    mark {
+      background: #f97373;
+      color: #111827;
+      padding: 0 0.08em;
+      border-radius: 0.2em;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 0.7rem 1.5rem 1.1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      background: #050507;
+    }
+    footer span.brand {
+      font-family: "Pacifico", "Brush Script MT", cursive;
+      font-size: 1rem;
+      color: var(--accent);
+      display: inline-block;
+      margin-top: 0.2rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.7rem; }
+      header h2 { font-size: 1.05rem; }
+      .theme-toggle { top: 0.9rem; right: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="theme-toggle" id="themeToggle">
+    <span class="icon" id="themeIcon">🌙</span>
+    <span id="themeLabel">Dark</span>
+  </button>
+
+  <h1>DRWORM'S MASTER GUIDE</h1>
+  <h2>a library of guides and information found on https://royals.ms/forum/ and reworked by AI to be more accessible and easier to navigate.</h2>
+</header>
+
+<main>
+
+  <!-- 🔴 Master Search FIRST -->
+  <section class="panel">
+    <h3>Master Search (All Guides)</h3>
+    <p>Search across all four guides at once. The search runs on an embedded text index for each guide and shows a highlighted preview with a direct link.</p>
+
+    <label for="searchInput">Search term</label>
+    <input type="text" id="searchInput" placeholder="e.g. Blast, Paralyze, SI, Heaven's Hammer, Smokescreen…" />
+
+    <div id="results" class="results"></div>
+  </section>
+
+  <!-- ⚔️ Guide Selector SECOND -->
+  <section class="panel">
+    <h3>Choose a Guide</h3>
+    <p>Select a class guide to open it, or use a quick link. Calculator is included too.</p>
+
+    <div class="flex-row">
+      <div class="flex-col">
+        <label for="guideSelect">Jump to guide</label>
+        <select id="guideSelect">
+          <option value="">Select a guide…</option>
+          <option value="corsair_guide.html">Corsair Guide</option>
+          <option value="shadower_guide.html">Shadower Guide</option>
+          <option value="fp_guide.html">Fire/Poison Guide</option>
+          <option value="paladin_guide.html">Paladin Guide</option>
+          <option value="Calc Working Basic.html">HP Washing Calculator</option>
+        </select>
+      </div>
+      <div class="flex-col guide-links">
+        <label>Quick links</label>
+        <a href="corsair_guide.html">Corsair Guide</a>
+        <a href="shadower_guide.html">Shadower Guide</a>
+        <a href="fp_guide.html">Fire/Poison Guide</a>
+        <a href="paladin_guide.html">Paladin Guide</a>
+        <a href="Calc Working Basic.html">HP Washing Calculator</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>Interactive hub for Corsair, Shadower, Fire/Poison, Paladin, and HP Washing Calculator.</div>
+  <span class="brand">Made by DrWorm | Prosper</span>
+</footer>
+
+<script>
+/* ----------------------------------------------------------
+   Theme toggle (dark / light) with localStorage
+---------------------------------------------------------- */
+const root = document.documentElement;
+const themeToggleBtn = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
+
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  if (theme === "light") {
+    themeIcon.textContent = "☀️";
+    themeLabel.textContent = "Light";
+  } else {
+    themeIcon.textContent = "🌙";
+    themeLabel.textContent = "Dark";
+  }
+  localStorage.setItem("dw_theme", theme);
+}
+
+// Load saved theme or default to dark
+const savedTheme = localStorage.getItem("dw_theme") || "dark";
+applyTheme(savedTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+/* ----------------------------------------------------------
+   Embedded text index for each guide (summary-ish)
+---------------------------------------------------------- */
+const guides = [
+  {
+    name: "Corsair Guide",
+    file: "corsair_guide.html",
+    text: `Corsairs are the 4th job pirate class following the Gunslinger → Outlaw path. This guide covers Corsair mechanics, ship management, battleship skills, single-target DPS, mobbing, and how to survive while dealing huge damage. It explains key skills such as Battleship, Battleship Cannon, Battleship Torpedo, Rapid Fire, Air Strike, and Elemental Boost. You’ll find recommended AP builds (DEX vs low DEX vs pure DEXless), SP builds for 1st/2nd/3rd/4th job, and discussions of HP washing expectations, washing amounts, and how much HP a Corsair realistically needs for bosses.
+
+The guide includes skill-by-skill breakdowns, including: Double Shot, Invisible Shot, Blank Shot, Flamethrower, Ice Splitter, Gaviota, Octopus, and Recoil Shot. It discusses ship management and how to reduce ship damage, how to reposition safely, and how to maintain uptime with Battleship on long bosses. There are sections on training routes from 1–200, covering early game maps, PQs, and late-game grinding maps. There is also detailed bossing content for Zakum, Horntail, CWKPQ, Vergamot, Toad, Krex, and other bosses, with focus on where Corsairs excel and where they struggle.
+
+Gear progression is covered from budget to endgame: gun choices, pirate tops and bottoms, capes, shoes, gloves, face accessories, and rings. The guide touches on ship HP, damage formulas, avoidability, and what stats scale best. Throughout, the emphasis is on playing safer, maximizing DPM without dying, using Ifrit or other party skills where relevant, positioning for Air Strike and Torpedo, and adapting to each boss pattern.`
+  },
+  {
+    name: "Shadower Guide",
+    file: "shadower_guide.html",
+    text: `Shadowers are the 4th job evolution of the Bandit → Chief Bandit path. This guide focuses on how to build, train, gear, and boss as a Shadower, mixing high survivability, meso explosion mechanics, and great cleave/single-target hybrid damage. It covers AP builds (DEX thresholds, STR vs LUK focus), and SP builds through all jobs, from early Bandit skills like Double Stab, Lucky Seven (optional), and Savage Blow, to Chief Bandit skills like Meso Explosion, Band of Thieves, and Assaulter.
+
+The guide explains Shadower 4th job skills in depth, including: Boomerang Step, Assassinate, Smoke Screen, Shadow Shifter, Shadow Partner (from Night Lord synergy), Maple Warrior, and others. It details bossing rotations that mix Assassinate and Boomerang Step, when to use Meso Explosion, and how to incorporate Smoke Screen for party utility and damage uptime. Training routes from 1–200 include Kerning PQ, Ludi PQ, CPQ, Ghost Ship, Vikerolas, Himes, Petris, Skelegons, and Shaolin, with notes about where Shadowers are particularly efficient.
+
+The gear section covers dagger progression, shields, capes, shoes, gloves, and accessories focused on LUK and attack. It also covers HP washing expectations, how much washing is comfortable for endgame content, and how Shadower’s skills (like Shadow Shifter and high avoidability) reduce incoming damage. The guide highlights situations where Shadowers excel, such as CWKPQ cleave, HT arms, and certain multi-part bosses, and where they can be weaker, such as pure single-target DPM races against Night Lords.`
+  },
+  {
+    name: "Fire/Poison Guide",
+    file: "fp_guide.html",
+    text: `Fire/Poison Mages specialize in high-efficiency mobbing, damage-over-time (DoT), and extremely fast leveling using Poison Mist combined with Explosion or other follow-up skills. This guide explains how F/P Mages evolve from slow early-game casters into some of the fastest grinders in the game, especially from levels 70–120+. It covers AP builds focused on INT (with minimal or no LUK), gear recommendations, and how to scale magic attack effectively.
+
+The SP build sections detail each job: 1st job Magician (Magic Claw, Magic Guard, Max MP Increase), 2nd job Wizard F/P (Fire Arrow, Meditation, Teleport, Poison Breath), 3rd job Mage F/P (Poison Mist, Explosion, Element Amplification, Spell Booster, Partial Resistance), and 4th job Arch Mage F/P (Paralyze, Meteor, Maple Warrior, Infinity, elemental passives). The guide emphasizes the classic Mist + Explosion combo: using Poison Mist to bring mobs to 1 HP, then finishing them with a big AoE nuke for enormous EXP gains.
+
+Training routes are laid out by level, including HHG, Ghost Ship, CPQ, MP3, Ulu maps, Himes, Petris, Skelegons, and Shaolin 5-6F. Bossing tips explain how to transition from being a pure grinding machine to a strong single-target and AoE boss attacker using Paralyze and Meteor. There is discussion of elemental weaknesses, gear progression like elemental staves, INT robes, magic-attack gloves, and HP/MP management for efficient training.`
+  },
+  {
+    name: "Paladin Guide",
+    file: "paladin_guide.html",
+    text: `Paladins are the elemental and defensive specialists of the Warrior branch, evolving from Swordsman → Page → White Knight. This guide explains how Paladins leverage elemental charges, strong single-target damage (Blast), Heaven’s Hammer, and tank skills like Achilles, Stance, and Guardian to become durable and high-impact bossers. It also discusses Paladins’ extreme versatility and the need to understand elemental weaknesses.
+
+The AP build section compares Dexless, Low DEX, and Full DEX approaches, with recommendations for most players to go low DEX and supplement accuracy with gear. SP builds are detailed from 1st job Swordsman (Improve Max HP, Power Strike, Slash Blast) to 2nd job Page (Mastery, Booster, Power Guard, Threaten), into 3rd job White Knight (Fire/Ice/Lightning Charges, Total Crash, MP Recovery), and 4th job Paladin (Blast, Advanced Charge, Heaven’s Hammer, Holy Charge, Rush, Stance, Achilles, Guardian). Several 4th job build paths are provided: a standard balanced build, a grinding-focused build (heavy Heaven’s Hammer and Rush), and a bossing-focused build (max Blast and Stance early).
+
+Training routes cover early levels (KPQ, CPQ, Pirate PQ), Gobies, Vikings, Grim Phantoms, Himes, Temple of Time maps, Neo Tokyo, Shaolin, Zakum, and Horntail. There is a section on content where Paladins struggle, such as Zakum arms, certain multi-boss scenarios like Scarlion and Targa, and CWKPQ warrior bosses. The equipment section compares Blunt Weapon vs Sword, budget vs perfect builds, 1H + shield vs 2H weapons, and lists realistic gear goals like Crushed Skull + shield, Neos top, DEX bottoms, and attack gloves/capes/shoes.`
+  }
+];
+
+/* ----------------------------------------------------------
+   Search helpers
+---------------------------------------------------------- */
+const searchInput = document.getElementById("searchInput");
+const resultsDiv = document.getElementById("results");
+const guideSelect = document.getElementById("guideSelect");
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function makeSnippet(text, term, radius = 120) {
+  const lower = text.toLowerCase();
+  const idx = lower.indexOf(term.toLowerCase());
+  if (idx === -1) return null;
+
+  const start = Math.max(0, idx - radius);
+  const end = Math.min(text.length, idx + radius);
+  let snippet = text.slice(start, end);
+
+  const re = new RegExp("(" + escapeRegExp(term) + ")", "gi");
+  snippet = snippet.replace(re, "<mark>$1</mark>");
+
+  if (start > 0) snippet = "…" + snippet;
+  if (end < text.length) snippet = snippet + "…";
+
+  return snippet;
+}
+
+function doSearch(term) {
+  resultsDiv.innerHTML = "";
+  if (!term.trim()) return;
+
+  const results = [];
+
+  for (const guide of guides) {
+    const snippet = makeSnippet(guide.text, term, 120);
+    if (snippet) {
+      results.push({ guide, snippet });
+    }
+  }
+
+  if (results.length === 0) {
+    resultsDiv.innerHTML = "<p>No matches found in any guide.</p>";
+    return;
+  }
+
+  resultsDiv.innerHTML = results
+    .map(r => `
+      <div class="result-item">
+        <h4>${r.guide.name}</h4>
+        <small>Match in embedded text index</small>
+        <p>${r.snippet}</p>
+        <p><a href="${r.guide.file}">Open ${r.guide.name} →</a></p>
+      </div>
+    `)
+    .join("");
+}
+
+/* ----------------------------------------------------------
+   Events
+---------------------------------------------------------- */
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value;
+  if (!term.trim()) {
+    resultsDiv.innerHTML = "";
+    return;
+  }
+  doSearch(term);
+});
+
+guideSelect.addEventListener("change", () => {
+  if (guideSelect.value) {
+    window.location.href = guideSelect.value;
+  }
+});
+</script>
+
+</body>
+</html>
+

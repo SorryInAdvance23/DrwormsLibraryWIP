@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>In-Depth Shadower Guide – Interactive (Fan Rewrite)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+      background: #020617;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    header p small {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 90px);
+    }
+
+    .sidebar {
+      width: 280px;
+      max-width: 100%;
+      border-right: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.25rem 1rem;
+      background: #020617;
+    }
+
+    .control-group {
+      margin-bottom: 1rem;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+      color: #9ca3af;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .toc-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .toc {
+      margin-top: 0.5rem;
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+      border-top: 1px solid rgba(55, 65, 81, 0.7);
+      padding-top: 0.6rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      margin-bottom: 0.25rem;
+    }
+
+    .toc-button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-button span.cat {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-button:hover {
+      background: rgba(55, 65, 81, 0.8);
+    }
+
+    .toc-button.active {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .toc-button.active span.cat {
+      color: #0b1120;
+    }
+
+    .content {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+    }
+
+    #sectionContent h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #sectionContent .meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+    }
+
+    #sectionContent p {
+      margin-bottom: 0.7rem;
+      color: #d1d5db;
+    }
+
+    #sectionContent ul,
+    #sectionContent ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    #sectionContent h3 {
+      font-size: 1.15rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #sectionContent code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: #020617;
+      padding: 0.15rem 0.25rem;
+      border-radius: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.75rem;
+      border-top: 1px dashed rgba(75, 85, 99, 0.7);
+      padding-top: 0.5rem;
+    }
+
+    /* Highlight style */
+    mark {
+      background: #fbbf24;
+      color: #111827;
+      padding: 0 0.05em;
+      border-radius: 0.15em;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.6rem 1.75rem;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      background: #020617;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      }
+
+      .content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>In-Depth Shadower Guide – Interactive</h1>
+    <p>
+      A fan-made, reworded version of Marty’s comprehensive Shadower guide for MapleRoyals,
+      split into filterable sections.
+    </p>
+    <p>
+      <small>
+        Original structure & theory by <strong>Marty</strong> in
+        “[In-Depth] Shadower Guide” on the MapleRoyals forums. This page rewrites the text
+        in new wording for personal, educational use.
+      </small>
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="control-group">
+        <label for="categoryFilter">Filter by category</label>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="Overview">Overview</option>
+          <option value="Builds">Builds</option>
+          <option value="Skills">Skills</option>
+          <option value="Mechanics">Mechanics</option>
+          <option value="Bossing">Bossing</option>
+          <option value="Equipment">Equipment</option>
+          <option value="Math & Info">Math & Info</option>
+          <option value="Misc">Misc</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="searchInput">Search the guide (full text)</label>
+        <input type="text" id="searchInput" placeholder="e.g. meso explosion, bstep, washing..." />
+      </div>
+
+      <div class="toc">
+        <div class="toc-heading">Table of Contents</div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+    <section class="content">
+      <article id="sectionContent">
+        <h2>Welcome, Future Shadower</h2>
+        <p class="meta">
+          Category: Overview
+        </p>
+        <p>
+          Use the menu on the left to jump between topics like AP builds, SP builds,
+          Meso Explosion mechanics, bombing techniques, gear, and HP washing. You can
+          filter by category or search by any word in the entire guide.
+        </p>
+        <p>
+          The information here closely follows Marty’s classic in-depth guide, but it’s
+          reformatted and rewritten for this interactive layout. If something is ever
+          out of date with the current patch, always cross-check with recent forum posts.
+        </p>
+        <div class="hint">
+          Tip: You can put this file in a GitHub repo and enable GitHub Pages to turn it
+          into a live guide.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Fan rewrite • Based on Marty’s original Shadower guide</span>
+  </footer>
+
+  <script>
+    const sections = [
+      {
+        id: "intro-bandits",
+        title: "1. Introduction to Bandits",
+        category: "Overview",
+        content: `
+          <p>
+            Shadowers start their journey as Bandits, one of the two Thief paths. Thieves in general
+            are all about speed, mobility, avoid, and slick skills; Bandits specifically are
+            close-range melee dagger fighters rather than star-flinging glass cannons.
+          </p>
+          <p>
+            Compared to Assassins/Night Lords, Bandits trade longer range for a crazy toolkit:
+            high avoid, great accuracy, the ability to abuse <strong>Meso Explosion</strong>, and
+            eventually <strong>Smokescreen</strong> and <strong>Boomerang Step</strong> in 4th job.
+          </p>
+          <p>
+            Your main stat is <strong>LUK</strong>. DEX and STR act as secondary stats to meet
+            equipment requirements and provide some extra damage. A lot of this guide revolves
+            around how much of each secondary stat is actually worth it for different builds.
+          </p>
+          <h3>Why Pick Bandit/Shadower?</h3>
+          <ul>
+            <li>They excel at bossing, especially from level 70 onward with Meso Explosion.</li>
+            <li>Smokescreen makes you very desirable in high-end boss parties.</li>
+            <li>They have a deep toolkit and several playstyles (ME bombing, BStep + Assa combos).</li>
+            <li>You can start bossing early and make good EXP/mesos on things like BF/HH.</li>
+          </ul>
+        `
+      },
+      {
+        id: "pros-cons",
+        title: "2. Pros & Cons",
+        category: "Overview",
+        content: `
+          <h3>Pros</h3>
+          <ul>
+            <li>Insane single-target DPS when Meso Explosion is used correctly.</li>
+            <li>Very strong bossing potential from relatively early levels (70+).</li>
+            <li>High survivability thanks to avoid, Meso Guard, and Smoke.</li>
+            <li>Diverse kit: mobbing, bossing, utility, and fun skill combos.</li>
+            <li>Highly valued in endgame parties for both damage and Smokescreen.</li>
+          </ul>
+
+          <h3>Cons</h3>
+          <ul>
+            <li>One of the more expensive classes to play properly.</li>
+            <li>Meso Explosion burns a lot of mesos when used heavily.</li>
+            <li>Training slows down and becomes costly at high levels.</li>
+            <li>
+              ME damage doesn’t scale with your stats, so other classes can overtake you
+              in raw DPS once everyone is ultra-funded.
+            </li>
+            <li>
+              Some 4th job skills are weaker compared to top-range classes in old v62 balance,
+              although later buffs/changes may alter that.
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: "ap-builds",
+        title: "3. AP Builds",
+        category: "Builds",
+        content: `
+          <p>
+            There are several ways to distribute Ability Points as a Bandit. All assume
+            you meet the job requirement of <strong>25 base DEX</strong>. INT for HP
+            washing is not baked into these builds – add it separately if you plan to wash.
+          </p>
+
+          <h3>Normal Bandit (Recommended Default)</h3>
+          <p>
+            The standard build aims for high LUK, minimal STR/DEX:
+          </p>
+          <ul>
+            <li>Keep LUK as high as possible – this is your main damage stat.</li>
+            <li>
+              Raise DEX just enough to wear your gear. Early on you can follow simple
+              rules of thumb (e.g. around 2× your level until you have enough DEX gear,
+              then taper down toward a cap ~140–150 total).
+            </li>
+            <li>
+              Delay STR until around level 100+, then add enough (50–70 total with gear)
+              to equip endgame dagger + shield (Dragon Kanzir + Dragon Khanjar).
+            </li>
+          </ul>
+          <p>
+            This setup scales very well into endgame and is flexible with gear you pick up.
+          </p>
+
+          <h3>STR-less Bandit</h3>
+          <p>
+            Here you keep base STR at 4 forever (or for a very long time) and rely on LUK,
+            DEX, and gear to carry you. Damage is great early on, especially if you use a
+            strong Maple Shield and dagger combination.
+          </p>
+          <p>
+            However, once you have access to powerful Dragon Khanjars, the lack of STR
+            becomes a drawback. At very high levels with good gear, STR-less bandits
+            generally end up a few percent weaker than a normal build that uses a proper
+            Khanjar.
+          </p>
+          <p>
+            Many players effectively follow this path until about level 100–110, then
+            start adding STR to transition into the normal build.
+          </p>
+
+          <h3>Full LUK (No Base STR/DEX)</h3>
+          <p>
+            This extreme route puts every AP into LUK (beyond the mandatory 25 base DEX).
+            The idea is to squeeze out maximum LUK at the cost of weaker weapon options.
+          </p>
+          <p>
+            In practice, you lose a lot of damage compared to a normal build that uses
+            strong daggers and shields. Even with items like Kebobs, your range generally
+            ends up noticeably lower. It might be attractive if you already have a DEX-less
+            Night Lord and share gear, but otherwise it’s not recommended for most players.
+          </p>
+
+          <h3>LUK-less Bandit</h3>
+          <p>
+            A highly unorthodox build: your primary stats are DEX and STR, with little or
+            no LUK. The goal is to stack massive weapon attack and rely on high secondary
+            stats for very stable damage.
+          </p>
+          <ul>
+            <li>Early levels are a struggle; your damage feels bad until 3rd job.</li>
+            <li>
+              Once you get Meso Explosion and plenty of weapon attack gear, the build
+              starts to function.
+            </li>
+            <li>
+              Damage becomes extremely consistent (small gap between min and max), but
+              peak damage still loses to a regular LUK-based shadower.
+            </li>
+          </ul>
+          <p>
+            This is a project for people who enjoy off-meta builds and have the funding
+            and patience to make them work.
+          </p>
+
+          <h3>Blood Bandit</h3>
+          <p>
+            The “blood” build puts nearly all AP into HP after meeting the base DEX
+            requirement. From level 70 onward, you rely on <strong>Meso Explosion</strong>,
+            which deals fixed damage based on dropped mesos, not your stats.
+          </p>
+          <p>
+            The upside is absurd HP early on (eventually 30k without conventional
+            washing). The downside is that outside of ME you basically don’t deal damage.
+            This is better suited to a bossing mule or meme character than a main.
+          </p>
+        `
+      },
+      {
+        id: "sp-1-2",
+        title: "4. 1st & 2nd Job – SP Build",
+        category: "Skills",
+        content: `
+          <p>
+            You have two main paths for the early game: the classic <strong>Bandit</strong>
+            path or the hybrid <strong>Sindit</strong> path (starting as an Assassin-like
+            thrower before swapping to daggers).
+          </p>
+
+          <h3>Normal Bandit SP Priorities</h3>
+          <h4>1st Job (Rogue)</h4>
+          <ul>
+            <li>Max <strong>Double Stab</strong> – your main melee skill early on.</li>
+            <li>Then max <strong>Nimble Body</strong> for accuracy + avoid.</li>
+            <li>Obtain <strong>Dark Sight</strong> (via a few points in Disorder).</li>
+            <li>Skip Keen Eyes and Lucky Seven; you’re not a star-thrower here.</li>
+          </ul>
+
+          <h4>2nd Job (Bandit)</h4>
+          <ul>
+            <li>Get 1 point in <strong>Dagger Mastery</strong> right away for a big range boost.</li>
+            <li>Max <strong>Savage Blow</strong> – your core multi-hit attack.</li>
+            <li>
+              Raise <strong>Dagger Booster</strong> to a comfortable level, then max it for
+              attack speed.
+            </li>
+            <li>Finish maxing <strong>Dagger Mastery</strong>.</li>
+            <li>Max <strong>Haste</strong> for mobility (party utility).</li>
+            <li>Extra points go into <strong>Dark Sight</strong> and <strong>Steal</strong>.</li>
+          </ul>
+
+          <h3>Sindit SP Priorities</h3>
+          <p>
+            Sindits train like Assassins at first (Lucky Seven with stars), then convert
+            to daggers later. This can feel smoother if you have good stars.
+          </p>
+          <h4>1st Job (Sindit-style Rogue)</h4>
+          <ul>
+            <li>Put 1 point into <strong>Lucky Seven</strong> immediately.</li>
+            <li>Max <strong>Keen Eyes</strong> for throwing range.</li>
+            <li>Max <strong>Lucky Seven</strong> for damage.</li>
+            <li>Then max <strong>Nimble Body</strong>.</li>
+            <li>Pick up <strong>Dark Sight</strong> and a bit of <strong>Disorder</strong>.</li>
+          </ul>
+          <h4>2nd Job</h4>
+          <p>
+            Once you advance to Bandit, the SP route converges with the normal Bandit:
+            Savage Blow → Dagger Booster → Mastery → Haste → utility skills.
+          </p>
+        `
+      },
+      {
+        id: "sp-3rd",
+        title: "5. 3rd Job – SP Build (Chief Bandit)",
+        category: "Skills",
+        content: `
+          <p>
+            3rd job is where Shadowers truly start to feel like bossers. The star of
+            the show is <strong>Meso Explosion (ME)</strong>, backed up by
+            <strong>Meso Guard</strong>, <strong>Band of Thieves</strong>,
+            <strong>Assaulter</strong>, <strong>Chakra</strong>, and optionally
+            <strong>Pickpocket</strong>.
+          </p>
+
+          <h3>Core Priorities</h3>
+          <ul>
+            <li>Get 1 point in <strong>Meso Explosion</strong> right away.</li>
+            <li>Put early points into <strong>Chakra</strong> for emergency heals.</li>
+            <li>Invest in <strong>Meso Guard</strong> – 1 point early, then max it soon after ME.</li>
+            <li>Max <strong>Meso Explosion</strong> as a top priority.</li>
+            <li>Max <strong>Meso Guard</strong> for 50% damage reduction.</li>
+            <li>
+              Max <strong>Band of Thieves</strong> to mob effectively and set up ME
+              detonations.
+            </li>
+            <li>Then max <strong>Assaulter</strong> for mobility and clean single-target hits.</li>
+            <li>Finish <strong>Chakra</strong> and put remaining points in <strong>Pickpocket</strong>.</li>
+          </ul>
+
+          <p>
+            Pickpocket is situational: it lets you generate mesos directly from attacks,
+            which synergizes with ME, but it’s not mandatory for every player. Shield
+            Mastery is generally less impactful than ME-related skills and survivability.
+          </p>
+        `
+      },
+      {
+        id: "mechanics-me",
+        title: "6. Mechanics – Meso Explosion Explained",
+        category: "Mechanics",
+        content: `
+          <p>
+            <strong>Meso Explosion</strong> is the iconic Shadower skill that blows up
+            stacks of mesos on the ground to deal damage. Understanding how it works
+            is crucial if you want to boss efficiently and not just burn money.
+          </p>
+
+          <h3>Basic ME Rules</h3>
+          <ul>
+            <li>ME detonates mesos dropped on the floor in its radius.</li>
+            <li>Each “pile” of mesos contributes a hit; more piles = more lines.</li>
+            <li>Damage is tied to the size of the individual piles, not your stats.</li>
+            <li>
+              There is a cap on how many piles can be exploded per cast and on how much
+              damage one explosion can deal.
+            </li>
+          </ul>
+
+          <h3>Mesos Spent vs Damage</h3>
+          <p>
+            There’s a sweet spot where you spend enough mesos to reach strong damage,
+            but not so much that each extra coin gives a tiny upgrade. Extremely big
+            piles can be wasteful because of how damage caps scale.
+          </p>
+          <p>
+            Many players prefer mid-sized drops (e.g. multiple stacks of moderate value)
+            so they get lots of hits that each contribute meaningfully without dumping
+            everything into one oversized pile.
+          </p>
+
+          <h3>Common ME Use Cases</h3>
+          <ul>
+            <li>
+              <strong>Single-target bossing:</strong> Drop mesos under the boss,
+              use Band of Thieves or Assaulter to cluster mobs, then cast ME to
+              detonate.
+            </li>
+            <li>
+              <strong>Clearing mobs:</strong> Drop along the path, lure mobs over,
+              and blow them up for huge burst.
+            </li>
+            <li>
+              <strong>Hybrid rotations:</strong> Mix ME explosions with Savage Blow,
+              Band of Thieves, and later Boomerang Step and Assassinate.
+            </li>
+          </ul>
+          <p>
+            Perfect ME usage is a skill in itself – and the bombing/dropping techniques
+            sections go deeper into how to set up those explosions efficiently.
+          </p>
+        `
+      },
+      {
+        id: "sp-4th",
+        title: "7. 4th Job – SP Build, Books & Priorities",
+        category: "Skills",
+        content: `
+          <p>
+            At 4th job you become a full Shadower and gain access to your iconic
+            endgame skills: <strong>Boomerang Step</strong>, <strong>Assassinate</strong>,
+            <strong>Smokescreen</strong>, <strong>Shadow Shifter</strong>,
+            <strong>Maple Warrior</strong>, and more.
+          </p>
+
+          <h3>Key Skills</h3>
+          <ul>
+            <li><strong>Boomerang Step (BStep):</strong> Main mobbing + bossing skill, hits multiple targets.</li>
+            <li><strong>Assassinate:</strong> High single-target burst, especially when used correctly from Dark Sight.</li>
+            <li><strong>Smokescreen:</strong> Party-invuln field; huge utility in bossing.</li>
+            <li><strong>Shadow Shifter:</strong> Chance to dodge attacks completely.</li>
+            <li><strong>Venomous Stab:</strong> Poison DOT, not as impactful as core skills.</li>
+            <li><strong>Maple Warrior:</strong> Stat buff; often taken to level 9–10 if you can’t rely on party MW.</li>
+          </ul>
+
+          <h3>Common SP Priority Route</h3>
+          <ul>
+            <li>
+              Get at least 1 point in <strong>Smokescreen</strong> early – even level 1
+              is useful (small area, long duration).
+            </li>
+            <li>
+              Max <strong>Boomerang Step</strong> first for consistent DPS and mobbing.
+            </li>
+            <li>
+              Max <strong>Shadow Shifter</strong> soon after for survivability.
+            </li>
+            <li>
+              Max <strong>Assassinate</strong> once you’re comfortable with its usage
+              and have the book.
+            </li>
+            <li>
+              Put points into <strong>Maple Warrior</strong> if your party doesn’t always
+              provide a high-level MW.
+            </li>
+            <li>
+              Fill in <strong>Smokescreen</strong> toward max for better support in boss
+              runs, followed by Venom and leftover skills.
+            </li>
+          </ul>
+
+          <p>
+            Exact order can shift depending on your focus (solo vs party, how soon you
+            get skill books, etc.). The key idea is: BStep + Shifter for smoother gameplay,
+            Assassinate for boss burst, Smoke/MW for utility.
+          </p>
+        `
+      },
+      {
+        id: "mechanics-4th",
+        title: "8. Mechanics – 4th Job Skills & Interactions",
+        category: "Mechanics",
+        content: `
+          <p>
+            4th job Shadower gameplay revolves around weaving
+            <strong>Boomerang Step</strong>, <strong>Assassinate</strong>, and
+            <strong>Dark Sight</strong> timing while managing positioning and
+            Smokescreen windows.
+          </p>
+
+          <h3>Assassinate Basics</h3>
+          <ul>
+            <li>
+              Assassinate deals higher damage when charged and when used out of
+              <strong>Dark Sight</strong>.
+            </li>
+            <li>
+              The skill consists of several hits plus a finishing blow; if you move
+              or cancel incorrectly, you might drop some of that damage.
+            </li>
+            <li>
+              Optimal DPS relies on understanding how long to charge before releasing,
+              and how to chain it with BStep without wasting frames.
+            </li>
+          </ul>
+
+          <h3>Boomerang Step</h3>
+          <ul>
+            <li>
+              BStep hits multiple enemies in front of and slightly above you, making
+              positioning very important.
+            </li>
+            <li>
+              It serves as your bread-and-butter attack on mobs and multi-part bosses
+              like Zakum or Horntail arms.
+            </li>
+            <li>
+              Good players keep enemies stacked where BStep can consistently hit the
+              maximum number of targets.
+            </li>
+          </ul>
+
+          <h3>Smoke + Meso Guard + Shifter</h3>
+          <p>
+            When combined, these tools make you frustratingly hard to kill:
+          </p>
+          <ul>
+            <li><strong>Meso Guard</strong> halves incoming damage.</li>
+            <li><strong>Shadow Shifter</strong> lets you completely avoid many hits.</li>
+            <li><strong>Smokescreen</strong> makes everyone inside the cloud invulnerable.</li>
+          </ul>
+          <p>
+            The end result is a class that can stay in risky positions longer,
+            especially during Smoke, which directly translates into more uptime
+            for BStep/Assassinate on the boss.
+          </p>
+        `
+      },
+      {
+        id: "training",
+        title: "9. Training Locations (High-Level Overview)",
+        category: "Misc",
+        content: `
+          <p>
+            Marty’s original guide lists detailed training ranges; here’s the condensed
+            version tailored to Royals’ faster EXP:
+          </p>
+          <ul>
+            <li>
+              <strong>1–30:</strong> Standard low-level spots (PQ, low-level mobs) –
+              you’ll breeze through regardless of exact map.
+            </li>
+            <li>
+              <strong>30–50:</strong> KPQ / Ludi PQ, bubblings, boars, etc. – anything
+              where Savage Blow or Lucky Seven (Sindit) can shine.
+            </li>
+            <li>
+              <strong>50–70:</strong> Singapore maps, FoG, or other mid-game hotspots;
+              focus on mobs that match your accuracy and damage.
+            </li>
+            <li>
+              <strong>70–120:</strong> Chief Bandit sweet spot – BF, HH, and other
+              high-EXP bosses with Meso Explosion, plus popular mob maps like Himes.
+            </li>
+            <li>
+              <strong>120+:</strong> Bossing becomes a major source of EXP – Zakum,
+              Bigfoot, Anego, and eventually Horntail if you’re geared and washed
+              appropriately.
+            </li>
+          </ul>
+          <p>
+            In practice, Shadowers often spend a lot of time alternating between
+            ME-based bossing (BF/HH/Anni) and strong mob maps where BStep or Band
+            of Thieves can carry.
+          </p>
+        `
+      },
+      {
+        id: "bombing-techniques",
+        title: "10. Bombing Techniques (ME in Practice)",
+        category: "Bossing",
+        content: `
+          <p>
+            “Bombing” refers to using Meso Explosion efficiently against bosses or
+            tough mobs. Doing it well is more than just dropping coins and pressing
+            a button.
+          </p>
+
+          <h3>Basic Bombing Setup</h3>
+          <ul>
+            <li>Move the boss or mobs to a stable spot (wall or flat platform).</li>
+            <li>Drop mesos in a tight area where the boss stands.</li>
+            <li>
+              Use <strong>Band of Thieves</strong> or basic attacks to keep everything
+              stacked on top of the drops.
+            </li>
+            <li>Cast <strong>Meso Explosion</strong> to detonate.</li>
+          </ul>
+
+          <h3>Stacking Piles Smartly</h3>
+          <p>
+            Instead of spamming huge drops randomly, aim for consistent piles that
+            reach a good “damage-per-meso” ratio. Too much in one stack wastes
+            potential damage to the cap; too little means a lot of button presses
+            for mediocre results.
+          </p>
+
+          <h3>Boss-Specific Bombing</h3>
+          <ul>
+            <li>
+              <strong>Bigfoot:</strong> Pin BF against a wall and bomb beneath its feet.
+              Keeping it pinned is key so you don’t need to reposition piles constantly.
+            </li>
+            <li>
+              <strong>Headless Horseman:</strong> Similar pinning strategy – lure into
+              a corner and plant your bombs there.
+            </li>
+            <li>
+              <strong>Zakum arms:</strong> Less ME-centric these days, but you can still
+              use ME for burst on specific arms while the party focuses others.
+            </li>
+          </ul>
+          <p>
+            Efficient bombing is a big part of what separates a “meso burner” from a
+            Shadower that turns that spending into real advantage.
+          </p>
+        `
+      },
+      {
+        id: "dropping-techniques",
+        title: "11. Dropping Techniques",
+        category: "Mechanics",
+        content: `
+          <p>
+            Dropping mesos quickly and accurately is a mechanical skill. Doing it
+            well saves time and reduces wasted potions/mesos.
+          </p>
+
+          <h3>Drop Speed & Control</h3>
+          <ul>
+            <li>
+              Practice dropping fixed amounts (e.g. 10k, 50k) repeatedly so you can
+              set up standard ME stacks without thinking.
+            </li>
+            <li>
+              Arrange your hotkeys so dropping, attacking, and casting ME feel natural
+              without moving your hands too much.
+            </li>
+            <li>
+              Don’t stand too far from the boss; you want the drops to land inside
+              ME’s radius while still being safe from knockback where possible.
+            </li>
+          </ul>
+
+          <h3>Common Patterns</h3>
+          <ul>
+            <li>
+              <strong>Line drops:</strong> Drop in a short line at the boss’s feet,
+              then reposition the boss slightly so all stacks overlap.
+            </li>
+            <li>
+              <strong>Cluster drops:</strong> Drop everything on the same tile if
+              you know the boss won’t move (e.g. pinned BF).
+            </li>
+            <li>
+              <strong>Hybrid:</strong> A couple of slightly separated stacks to spread
+              risk if the boss wiggles around during your setup.
+            </li>
+          </ul>
+          <p>
+            Most Shadowers develop a rhythm that matches their ping and the boss’s
+            movement pattern; the goal is to minimize “wasted” piles and downtime.
+          </p>
+        `
+      },
+      {
+        id: "gear",
+        title: "12. Recommended Equipment & Weapons",
+        category: "Equipment",
+        content: `
+          <p>
+            Gear progression for Shadowers mirrors other physical DPS classes:
+            you start with cheap DEX/LUK gear, move into mid-tier attack gear,
+            then eventually chase perfect daggers, khanjars, and godly accessories.
+          </p>
+
+          <h3>Early Game</h3>
+          <ul>
+            <li>Any dagger with decent attack (Korean Fan, Bazlud, etc.).</li>
+            <li>DEX/LUK overall or bathrobe scrolled for DEX.</li>
+            <li>Basic attack gloves (5–7 att) and cheap DEX earrings.</li>
+            <li>Zakum Helmet as soon as possible for huge stat gains.</li>
+          </ul>
+
+          <h3>Mid Game</h3>
+          <ul>
+            <li><strong>Kebob</strong> or mid-tier daggers until you approach Dragon Kanzir.</li>
+            <li>8–10 att work gloves or SCG.</li>
+            <li>PGC/PAC with some attack or solid DEX/LUK.</li>
+            <li>Deputy Star or similar pendant.</li>
+            <li>Some STR on overall to reduce base STR requirements.</li>
+          </ul>
+
+          <h3>Endgame Core Pieces</h3>
+          <ul>
+            <li><strong>Dragon Kanzir</strong> – your main endgame dagger.</li>
+            <li><strong>Dragon Khanjar</strong> – powerful STR shield for huge range.</li>
+            <li>10+ att cape and shoes (PGC/PAC, Facestompers, etc.).</li>
+            <li>High LUK Zakum Helmet or other top-tier helm.</li>
+            <li>Strong LUK earrings and face/eye accessories.</li>
+            <li>High stat pendant (Chaos’d Dep Star, Horntail Pendant, etc.).</li>
+          </ul>
+          <p>
+            You don’t need everything perfect to be effective; having moderate attack
+            gear in each slot usually beats one godly piece and many weak ones.
+          </p>
+        `
+      },
+      {
+        id: "hp-wash",
+        title: "13. HP Washing – Yes or No?",
+        category: "Mechanics",
+        content: `
+          <p>
+            One of the big perks of Shadower is that <strong>you don’t strictly need
+            heavy HP washing</strong>. Meso Guard halves damage, your avoid is high,
+            and Smoke can protect your party. That said, some washing can make life
+            more comfortable.
+          </p>
+
+          <h3>Do I Have to Wash?</h3>
+          <p>
+            For most standard bosses (Zakum, BF, HH, Anego), a Shadower can survive
+            with minimal or no washing as long as Meso Guard is up and you’re careful.
+          </p>
+          <p>
+            For late-game content and safer runs, light washing to a modest HP goal
+            can be helpful, especially if you want extra room for mistakes or want
+            to boss without constantly worrying about one-shots.
+          </p>
+
+          <h3>Typical Approach</h3>
+          <ul>
+            <li>
+              Keep base INT reasonably low (or use INT gear) and do <em>light</em>
+              washes over time.
+            </li>
+            <li>
+              Aim for enough HP to feel safe with Meso Guard at the bosses you care
+              about. You rarely need Night-Lord levels of washing.
+            </li>
+            <li>
+              Don’t forget that you can always use HP equips to reach thresholds
+              instead of dumping everything into INT/washing.
+            </li>
+          </ul>
+
+          <p>
+            The bottom line: washing a Shadower is optional and flexible. You can
+            go hardcore if you want 30k HP, but the class is designed to be
+            survivable even with modest HP.
+          </p>
+        `
+      },
+      {
+        id: "tips-links",
+        title: "14. Useful Tips & Links",
+        category: "Misc",
+        content: `
+          <h3>General Tips</h3>
+          <ul>
+            <li>Get used to playing with Dark Sight hotkeyed – it’s crucial for Assassinate setups and safety.</li>
+            <li>
+              Practice ME bombing in safer maps before doing it on bosses so the
+              muscle memory for dropping + detonating is automatic.
+            </li>
+            <li>Keep Meso Guard up at all times during bossing.</li>
+            <li>
+              Don’t tunnel on ME – 4th job Shadowers use a mix of BStep, Assassinate,
+              and ME depending on the fight.
+            </li>
+          </ul>
+
+          <h3>External Resources</h3>
+          <p>
+            For the original, detailed theorycrafting, charts, and specific skill
+            tables, see Marty’s forum guide directly on MapleRoyals. You can also
+            pair this with more recent Shadower guides that discuss modern balance
+            changes and new content.
+          </p>
+        `
+      },
+      {
+        id: "thanks",
+        title: "15. Special Thanks",
+        category: "Misc",
+        content: `
+          <p>
+            Massive thanks to <strong>Marty</strong>, the author of the original
+            “[In-Depth] Shadower Guide” on MapleRoyals, and to all the players
+            who contributed data, corrections, and discussion over the years.
+          </p>
+          <p>
+            This interactive version is just a fresh coat of paint on that work:
+            same ideas, new phrasing, and a layout that should be easier to browse
+            while you’re actually in-game or theorycrafting.
+          </p>
+          <p>
+            If this helped you, consider dropping by the forums, saying thanks on
+            the original thread, or sharing your own findings with the community.
+          </p>
+        `
+      }
+    ];
+
+    const tocList = document.getElementById("tocList");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const sectionContent = document.getElementById("sectionContent");
+
+    let activeSectionId = null;
+
+    // Strip HTML to plain text for search indexing
+    function stripHtml(html) {
+      const temp = document.createElement("div");
+      temp.innerHTML = html;
+      return (temp.textContent || temp.innerText || "").trim();
+    }
+
+    // Escape regex special characters in search term
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // Highlight search term in the HTML content
+    function highlightTerm(html, term) {
+      if (!term) return html;
+      const escaped = escapeRegExp(term);
+      const regex = new RegExp(`(${escaped})`, "gi");
+      return html.replace(regex, "<mark>$1</mark>");
+    }
+
+    // Precompute search text
+    sections.forEach(sec => {
+      const plain = stripHtml(sec.content);
+      sec.searchText = (sec.title + " " + plain).toLowerCase();
+    });
+
+    function renderTOC() {
+      tocList.innerHTML = "";
+
+      const cat = categoryFilter.value;
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = sections.filter(sec => {
+        const matchesCat = cat === "all" || sec.category === cat;
+        const matchesSearch = !term || sec.searchText.includes(term);
+        return matchesCat && matchesSearch;
+      });
+
+      filtered.forEach(sec => {
+        const li = document.createElement("li");
+        li.className = "toc-item";
+
+        const btn = document.createElement("button");
+        btn.className = "toc-button";
+        btn.dataset.sectionId = sec.id;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = sec.title;
+
+        const catSpan = document.createElement("span");
+        catSpan.textContent = sec.category;
+        catSpan.className = "cat";
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(catSpan);
+
+        btn.addEventListener("click", () => setActiveSection(sec.id));
+
+        li.appendChild(btn);
+        tocList.appendChild(li);
+      });
+
+      if (!activeSectionId && filtered.length > 0) {
+        setActiveSection(filtered[0].id, false);
+      }
+
+      if (filtered.length === 0) {
+        sectionContent.innerHTML = `
+          <h2>No sections found</h2>
+          <p class="meta">Try changing the category filter or search term.</p>
+        `;
+      }
+
+      updateActiveButton();
+    }
+
+    function setActiveSection(id, scroll = true) {
+      const sec = sections.find(s => s.id === id);
+      if (!sec) return;
+
+      activeSectionId = id;
+
+      const term = searchInput.value.trim();
+      const highlighted = highlightTerm(sec.content, term);
+
+      sectionContent.innerHTML = `
+        <h2>${sec.title}</h2>
+        <p class="meta">Category: ${sec.category}</p>
+        ${highlighted}
+      `;
+
+      if (scroll) {
+        sectionContent.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      updateActiveButton();
+    }
+
+    function updateActiveButton() {
+      const buttons = tocList.querySelectorAll(".toc-button");
+      buttons.forEach(btn => {
+        if (btn.dataset.sectionId === activeSectionId) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    categoryFilter.addEventListener("change", () => {
+      activeSectionId = null;
+      renderTOC();
+    });
+
+    searchInput.addEventListener("input", () => {
+      activeSectionId = null;
+      renderTOC();
+    });
+
+    // Initial render
+    renderTOC();
+  </script>
+</body>
+</html>

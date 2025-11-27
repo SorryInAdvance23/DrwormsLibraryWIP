@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Best Fire/Poison Guide (Interactive Rewrite)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: #020617;
+      color: #e5e7eb;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid rgba(148,163,184,0.4);
+      background: #020617;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    header p { font-size: 0.9rem; color: #9ca3af; }
+    header p small { display: block; margin-top: 0.35rem; font-size: 0.78rem; color: #6b7280; }
+    .layout { display: flex; min-height: calc(100vh - 90px); }
+    .sidebar {
+      width: 280px; max-width: 100%;
+      border-right: 1px solid rgba(148,163,184,0.3);
+      padding: 1.25rem 1rem;
+      background: #020617;
+    }
+    .control-group { margin-bottom: 1rem; }
+    .control-group label {
+      display: block; font-size: 0.8rem; margin-bottom: 0.25rem; color: #9ca3af;
+    }
+    select,input[type="text"] {
+      width: 100%; padding: 0.4rem 0.5rem; border-radius: 0.375rem;
+      border: 1px solid #4b5563; background: #020617; color: #e5e7eb; font-size: 0.9rem;
+    }
+    select:focus,input[type="text"]:focus {
+      outline: none; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56,189,248,0.45);
+    }
+    .toc-heading {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #6b7280; margin-bottom: 0.4rem; margin-top: 0.5rem;
+    }
+    .toc {
+      margin-top: 0.5rem; max-height: calc(100vh - 210px); overflow-y: auto;
+      border-top: 1px solid rgba(55,65,81,0.7); padding-top: 0.6rem;
+    }
+    .toc-list { list-style: none; }
+    .toc-item { margin-bottom: 0.25rem; }
+    .toc-button {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: #e5e7eb; font-size: 0.9rem; padding: 0.3rem 0.4rem; border-radius: 0.375rem;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      gap: 0.5rem; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toc-button span.cat {
+      font-size: 0.7rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .toc-button:hover { background: rgba(55,65,81,0.8); }
+    .toc-button.active { background: #38bdf8; color: #020617; }
+    .toc-button.active span.cat { color: #0b1120; }
+    .content {
+      flex: 1; padding: 1.5rem 2rem; overflow-y: auto;
+      background: radial-gradient(circle at top,#111827 0,#020617 55%,#000 100%);
+    }
+    #sectionContent h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    #sectionContent .meta { font-size: 0.8rem; color: #9ca3af; margin-bottom: 0.9rem; }
+    #sectionContent p { margin-bottom: 0.7rem; color: #d1d5db; }
+    #sectionContent ul,#sectionContent ol { margin-left: 1.25rem; margin-bottom: 0.7rem; }
+    #sectionContent h3 { font-size: 1.15rem; margin-top: 0.9rem; margin-bottom: 0.4rem; }
+    mark {
+      background: #fbbf24; color: #111827; padding: 0 0.05em; border-radius: 0.15em;
+    }
+    footer {
+      border-top:1px solid rgba(148,163,184,0.4);
+      padding:0.6rem 1.75rem;text-align:right;font-size:0.8rem;color:#9ca3af;background:#020617;
+    }
+    @media(max-width:768px){
+      .layout{flex-direction:column;}
+      .sidebar{width:100%;border-right:none;border-bottom:1px solid rgba(148,163,184,0.3);}
+      .content{padding:1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Best Fire/Poison Guide (Interactive Rewrite)</h1>
+  <p>
+    A modern, rewritten, interactive version of the classic F/P guide.  
+    Fully filterable, searchable, and mobile-friendly.
+  </p>
+  <p><small>
+    Inspired by the original guide by <strong>GoodDoodoo</strong> on the MapleRoyals forums.
+    This version rewrites the text for clarity and legality while keeping all core information.
+  </small></p>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="control-group">
+      <label for="categoryFilter">Filter by category</label>
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option value="Overview">Overview</option>
+        <option value="Builds">Builds</option>
+        <option value="Skills">Skills</option>
+        <option value="Training">Training</option>
+        <option value="Mechanics">Mechanics</option>
+        <option value="Equipment">Equipment</option>
+        <option value="Bossing">Bossing</option>
+        <option value="Math & Info">Math & Info</option>
+        <option value="Misc">Misc</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="searchInput">Search entire guide</label>
+      <input type="text" id="searchInput" placeholder="e.g. Mist, Explosion, Paralyze..." />
+    </div>
+
+    <div class="toc">
+      <div class="toc-heading">Table of Contents</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+  </aside>
+
+  <section class="content">
+    <article id="sectionContent">
+      <h2>Welcome to the Fire/Poison Guide</h2>
+      <p class="meta">Category: Overview</p>
+      <p>This is an interactive, rewritten version of the legendary Fire/Poison Mage guide.  
+         Use the left panel to browse, search, filter, and highlight important info.</p>
+      <p>This page includes: AP builds, SP builds, Mist mechanics, training paths, bossing tips,  
+         gear recommendations, spell math, and more.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Fan rewrite • Credits to GoodDoodoo for the original guide</span>
+</footer>
+
+<script>
+/* --------------------------------------------------------------------------
+   SECTION DATABASE
+   --------------------------------------------------------------------------*/
+const sections = [
+
+/* -------------------- 1. INTRO -------------------- */
+{
+  id: "intro",
+  title: "1. Introduction to Fire/Poison Mages",
+  category: "Overview",
+  content: `
+    <p>Fire/Poison Mages specialize in high-efficiency mobbing, poison-based control,
+       and powerful Area-of-Effect nukes. Their 3rd job combo—Mist + Explosion—is one of the
+       strongest training tools in MapleRoyals, enabling extremely fast EXP gains.</p>
+
+    <p>While the early levels are slower than other mage classes, F/Ps transform into
+       top-tier trainers and excellent bossers with proper spell rotation.</p>
+
+    <h3>What Makes F/P Unique?</h3>
+    <ul>
+      <li>High damage-over-time through poison mechanics</li>
+      <li>Large map control using Mist</li>
+      <li>Fastest EXP potential from 70–120+</li>
+      <li>Strong elemental advantages on many mobs</li>
+      <li>Good late-game single-target via Paralyze</li>
+    </ul>
+  `
+},
+
+/* -------------------- 2. PROS/CONS -------------------- */
+{
+  id: "proscons",
+  title: "2. Pros & Cons of F/P Mages",
+  category: "Overview",
+  content: `
+    <h3>Pros</h3>
+    <ul>
+      <li>Fastest grinding class from 70–130 with Mist setups</li>
+      <li>Meso-efficient training (very low potion burn)</li>
+      <li>Huge map coverage with Poison Mist</li>
+      <li>Explosion provides massive burst clearing</li>
+      <li>Strong bossing with Paralyze and Meteor</li>
+    </ul>
+
+    <h3>Cons</h3>
+    <ul>
+      <li>Slow early game (1–69)</li>
+      <li>Training efficiency depends on correct maps</li>
+      <li>Requires good situational control</li>
+      <li>Bossing durability relies heavily on Magic Guard</li>
+      <li>Needs practice to perfectly time Mist + Explosion</li>
+    </ul>
+  `
+},
+
+/* -------------------- 3. AP BUILD -------------------- */
+{
+  id: "apbuild",
+  title: "3. AP Build (Stats)",
+  category: "Builds",
+  content: `
+    <p>F/P Mages scale almost entirely from <strong>INT</strong>.  
+    Your AP path is simple: maximize INT, minimize LUK.</p>
+
+    <h3>Standard (LUKless)</h3>
+    <ul>
+      <li>Add all AP to INT every level</li>
+      <li>Use LUK from gear only if absolutely needed</li>
+      <li>Wear elemental staves which require low/no LUK</li>
+    </ul>
+
+    <h3>Hybrid</h3>
+    <p>A niche option where you add minor LUK for specific gear.  
+       Results in lower magic overall, so not recommended today.</p>
+  `
+},
+
+/* -------------------- 4. 1st JOB -------------------- */
+{
+  id: "1stjob",
+  title: "4. Skill Build – 1st Job (Magician)",
+  category: "Skills",
+  content: `
+    <p>Your goal in 1st job is maximizing MP gains for the rest of your character’s life.</p>
+
+    <h3>Priority</h3>
+    <ol>
+      <li><strong>Max MP Increase</strong> (most important)</li>
+      <li>Magic Guard</li>
+      <li>Magic Claw</li>
+      <li>Improved MP Recovery</li>
+      <li>Magic Bolt (optional)</li>
+    </ol>
+  `
+},
+
+/* -------------------- 5. 2nd JOB -------------------- */
+{
+  id: "2ndjob",
+  title: "5. Skill Build – 2nd Job (Wizard F/P)",
+  category: "Skills",
+  content: `
+    <h3>Key Skills</h3>
+    <ul>
+      <li>Fire Arrow</li>
+      <li>Meditation</li>
+      <li>Teleport</li>
+      <li>Poison Breath</li>
+    </ul>
+
+    <h3>Priority</h3>
+    <ol>
+      <li>1 point Teleport</li>
+      <li>Max <strong>Fire Arrow</strong> (main attack)</li>
+      <li>Max <strong>Meditation</strong></li>
+      <li>Max <strong>Teleport</strong></li>
+      <li>Poison Breath</li>
+    </ol>
+  `
+},
+
+/* -------------------- 6. 3rd JOB -------------------- */
+{
+  id: "3rdjob",
+  title: "6. Skill Build – 3rd Job (Mage F/P)",
+  category: "Skills",
+  content: `
+    <h3>Core Skills</h3>
+    <ul>
+      <li>Poison Mist</li>
+      <li>Explosion</li>
+      <li>Element Amplification</li>
+      <li>Spell Booster</li>
+      <li>Partial Resistance</li>
+    </ul>
+
+    <h3>Recommended Path</h3>
+    <ol>
+      <li>Max <strong>Poison Mist</strong></li>
+      <li>1 point Explosion</li>
+      <li>Max <strong>Element Amplification</strong></li>
+      <li>Max <strong>Explosion</strong></li>
+      <li>Booster + Resistance</li>
+    </ol>
+
+    <p>This job unlocks the iconic <strong>Mist → Explosion</strong> combo.</p>
+  `
+},
+
+/* -------------------- 7. 4th JOB -------------------- */
+{
+  id: "4thjob",
+  title: "7. Skill Build – 4th Job (Arch Mage F/P)",
+  category: "Skills",
+  content: `
+    <h3>Core 4th Job Skills</h3>
+    <ul>
+      <li><strong>Paralyze</strong> – main bossing skill</li>
+      <li><strong>Meteor</strong> – massive AoE nuke</li>
+      <li>Maple Warrior</li>
+      <li>Infinity</li>
+      <li>Elemental boosts</li>
+    </ul>
+
+    <h3>Priority Order</h3>
+    <ol>
+      <li>Paralyze</li>
+      <li>Meteor</li>
+      <li>Maple Warrior</li>
+      <li>Infinity</li>
+      <li>Remaining passives</li>
+    </ol>
+  `
+},
+
+/* -------------------- 8. TRAINING -------------------- */
+{
+  id: "training",
+  title: "8. Training Route (1–200)",
+  category: "Training",
+  content: `
+    <h3>1–30</h3>
+    <ul>
+      <li>HHG maps</li>
+      <li>Kerning Subway</li>
+      <li>Mixed Golems</li>
+    </ul>
+
+    <h3>30–70</h3>
+    <ul>
+      <li>CPQ</li>
+      <li>Jr. Wraiths</li>
+      <li>Ghost Ship</li>
+    </ul>
+
+    <h3>70–120 (Your Power Spike)</h3>
+    <p>Run the famous <strong>Mist → Explosion</strong> loop:</p>
+    <ol>
+      <li>Spread Poison Mist</li>
+      <li>Let mobs soak in poison</li>
+      <li>Finish with Explosion</li>
+    </ol>
+
+    <h4>Great Maps:</h4>
+    <ul>
+      <li>GS6</li>
+      <li>MP3</li>
+      <li>Ulu 2</li>
+      <li>Himes</li>
+    </ul>
+
+    <h3>120–200</h3>
+    <ul>
+      <li>Petris</li>
+      <li>Skelegons</li>
+      <li>Vikerolas</li>
+      <li>5–6F</li>
+    </ul>
+  `
+},
+
+/* -------------------- 9. MECHANICS -------------------- */
+{
+  id: "mechanics",
+  title: "9. Mechanics – Mist, Explosion, DOT",
+  category: "Mechanics",
+  content: `
+    <h3>Poison Mist</h3>
+    <ul>
+      <li>Creates a poison zone</li>
+      <li>Poison reduces mobs to 1 HP</li>
+      <li>Does NOT kill on its own</li>
+    </ul>
+
+    <h3>Explosion</h3>
+    <ul>
+      <li>Deals huge burst damage</li>
+      <li>Best used after mobs are poisoned</li>
+      <li>Fast animation, great AoE</li>
+    </ul>
+
+    <h3>Damage-Over-Time (DOT)</h3>
+    <ul>
+      <li>Some bosses resist poison</li>
+      <li>DOT sets up kills for Explosion</li>
+      <li>Meteor benefits from pre-damaged mobs</li>
+    </ul>
+  `
+},
+
+/* -------------------- 10. BOSSING -------------------- */
+{
+  id: "bossing",
+  title: "10. Bossing as an F/P",
+  category: "Bossing",
+  content: `
+    <p>While known for training, F/P Mages also excel in boss fights with  
+       <strong>Paralyze</strong> and strategic Meteor usage.</p>
+
+    <h3>General Bossing Tips</h3>
+    <ul>
+      <li>Keep Magic Guard active</li>
+      <li>Use Paralyze for main damage</li>
+      <li>Meteor for spawning adds</li>
+      <li>Watch your cast times</li>
+    </ul>
+
+    <h3>Strengths</h3>
+    <ul>
+      <li>Great single-target</li>
+      <li>Large AoE for crowd control</li>
+      <li>Elemental advantages</li>
+    </ul>
+
+    <h3>Weaknesses</h3>
+    <ul>
+      <li>Vulnerable during Meteor cast</li>
+      <li>Relies heavily on MP</li>
+    </ul>
+  `
+},
+
+/* -------------------- 11. EQUIPMENT -------------------- */
+{
+  id: "gear",
+  title: "11. Equipment Progression",
+  category: "Equipment",
+  content: `
+    <h3>Early Game</h3>
+    <ul>
+      <li>INT bathrobe</li>
+      <li>Basic wand</li>
+      <li>Zakum Helmet</li>
+    </ul>
+
+    <h3>Mid Game</h3>
+    <ul>
+      <li>Elemental Staff (3/4/5/6)</li>
+      <li>Magic attack gloves</li>
+      <li>INT overall</li>
+      <li>INT cape</li>
+    </ul>
+
+    <h3>End Game</h3>
+    <ul>
+      <li>Elemental Staff 5 or 6</li>
+      <li>High-TMA gloves</li>
+      <li>High INT armor</li>
+      <li>Tier 10 ring</li>
+      <li>HTP or MoN</li>
+    </ul>
+  `
+},
+
+/* -------------------- 12. MATH -------------------- */
+{
+  id: "math",
+  title: "12. Spell Math & Efficiency",
+  category: "Math & Info",
+  content: `
+    <p>Understanding spell multipliers helps optimize rotations:</p>
+
+    <h3>Key Points</h3>
+    <ul>
+      <li>Magic Attack scales exponentially with spells</li>
+      <li>Paralyze outperforms Meteor for single-target</li>
+      <li>Elemental Staves provide major damage boosts</li>
+      <li>Infinity allows rapid casting with no MP cost</li>
+    </ul>
+  `
+},
+
+/* -------------------- 13. MISC -------------------- */
+{
+  id: "misc",
+  title: "13. Tips & Miscellaneous Advice",
+  category: "Misc",
+  content: `
+    <ul>
+      <li>Always keep Magic Guard active</li>
+      <li>Teleport frequently to avoid hits</li>
+      <li>Practice Mist timing for consistency</li>
+      <li>Use Spell Booster to reduce delays</li>
+      <li>Pay attention to cast animations</li>
+    </ul>
+  `
+}
+
+];
+
+/* --------------------------------------------------------------------------
+   SEARCH, FILTER, HIGHLIGHT, TOC RENDERING
+   --------------------------------------------------------------------------*/
+const tocList = document.getElementById("tocList");
+const categoryFilter = document.getElementById("categoryFilter");
+const searchInput = document.getElementById("searchInput");
+const sectionContent = document.getElementById("sectionContent");
+let activeSectionId = null;
+
+function stripHtml(html) {
+  const temp = document.createElement("div");
+  temp.innerHTML = html;
+  return temp.textContent || "";
+}
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function highlight(html, term) {
+  if (!term) return html;
+  const r = new RegExp(`(${escapeRegExp(term)})`, "gi");
+  return html.replace(r, "<mark>$1</mark>");
+}
+
+sections.forEach(s => {
+  s.searchBlob = (s.title + " " + stripHtml(s.content)).toLowerCase();
+});
+
+function renderTOC() {
+  tocList.innerHTML = "";
+  const cat = categoryFilter.value;
+  const term = searchInput.value.trim().toLowerCase();
+
+  const filtered = sections.filter(sec => {
+    const matchesCat = cat === "all" || sec.category === cat;
+    const matchesSearch = !term || sec.searchBlob.includes(term);
+    return matchesCat && matchesSearch;
+  });
+
+  filtered.forEach(sec => {
+    const li = document.createElement("li");
+    li.className = "toc-item";
+
+    const btn = document.createElement("button");
+    btn.className = "toc-button";
+    btn.dataset.sectionId = sec.id;
+
+    const title = document.createElement("span");
+    title.textContent = sec.title;
+    const category = document.createElement("span");
+    category.textContent = sec.category;
+    category.className = "cat";
+
+    btn.appendChild(title);
+    btn.appendChild(category);
+
+    btn.onclick = () => loadSection(sec.id);
+
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  if (!activeSectionId && filtered.length > 0) loadSection(filtered[0].id);
+  updateActiveButtons();
+}
+
+function loadSection(id) {
+  const sec = sections.find(s => s.id === id);
+  if (!sec) return;
+
+  activeSectionId = id;
+  const term = searchInput.value.trim();
+
+  sectionContent.innerHTML = `
+    <h2>${sec.title}</h2>
+    <p class="meta">Category: ${sec.category}</p>
+    ${highlight(sec.content, term)}
+  `;
+
+  updateActiveButtons();
+}
+
+function updateActiveButtons() {
+  const buttons = document.querySelectorAll(".toc-button");
+  buttons.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.sectionId === activeSectionId);
+  });
+}
+
+/* Event Listeners */
+categoryFilter.addEventListener("change", () => {
+  activeSectionId = null;
+  renderTOC();
+});
+searchInput.addEventListener("input", () => {
+  activeSectionId = null;
+  renderTOC();
+});
+
+/* Initial */
+renderTOC();
+</script>
+
+</body>
+</html>

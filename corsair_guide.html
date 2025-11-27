@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Perfect Corsair – Interactive Guide (Fan Rewrite)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+      background: #020617;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    header p small {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 90px);
+    }
+
+    .sidebar {
+      width: 280px;
+      max-width: 100%;
+      border-right: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.25rem 1rem;
+      background: #020617;
+    }
+
+    .control-group {
+      margin-bottom: 1rem;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+      color: #9ca3af;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .toc-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .toc {
+      margin-top: 0.5rem;
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+      border-top: 1px solid rgba(55, 65, 81, 0.7);
+      padding-top: 0.6rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      margin-bottom: 0.25rem;
+    }
+
+    .toc-button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-button span.cat {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-button:hover {
+      background: rgba(55, 65, 81, 0.8);
+    }
+
+    .toc-button.active {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .toc-button.active span.cat {
+      color: #0b1120;
+    }
+
+    .content {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+    }
+
+    #sectionContent h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #sectionContent .meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+    }
+
+    #sectionContent p {
+      margin-bottom: 0.7rem;
+      color: #d1d5db;
+    }
+
+    #sectionContent ul,
+    #sectionContent ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    #sectionContent h3 {
+      font-size: 1.15rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #sectionContent code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: #020617;
+      padding: 0.15rem 0.25rem;
+      border-radius: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.75rem;
+      border-top: 1px dashed rgba(75, 85, 99, 0.7);
+      padding-top: 0.5rem;
+    }
+
+    /* Highlight style */
+    mark {
+      background: #fbbf24;
+      color: #111827;
+      padding: 0 0.05em;
+      border-radius: 0.15em;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.6rem 1.75rem;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      background: #020617;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      }
+
+      .content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Perfect Corsair – Interactive Guide</h1>
+    <p>
+      A fan-made, reworded version of Intensity’s “The Perfect Corsair” guide for MapleRoyals,
+      split into filterable sections with full-text search.
+    </p>
+    <p>
+      <small>
+        Original structure & theory by <strong>Intensity</strong> in
+        “The Perfect Corsair – Corsair Guide” on the MapleRoyals forums. This page rewrites the text
+        in new wording for personal, educational use.
+      </small>
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="control-group">
+        <label for="categoryFilter">Filter by category</label>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="Overview">Overview</option>
+          <option value="Builds">Builds</option>
+          <option value="Skills">Skills</option>
+          <option value="Mechanics">Mechanics</option>
+          <option value="Bossing">Bossing</option>
+          <option value="Equipment">Equipment</option>
+          <option value="Math & Info">Math & Info</option>
+          <option value="Misc">Misc</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="searchInput">Search the guide (full text)</label>
+        <input type="text" id="searchInput" placeholder="e.g. battleship, ship hp, washing..." />
+      </div>
+
+      <div class="toc">
+        <div class="toc-heading">Table of Contents</div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+    <section class="content">
+      <article id="sectionContent">
+        <h2>Welcome, Future Corsair</h2>
+        <p class="meta">
+          Category: Overview
+        </p>
+        <p>
+          Use the menu on the left to jump between topics like AP builds, SP builds,
+          Battleship mechanics, ship HP, bossing rotations, and washing. You can
+          filter by category or search for any term in the entire guide.
+        </p>
+        <p>
+          The information here follows the structure and theory of Intensity’s classic Corsair guide,
+          but everything is rewritten and reorganized to work in this interactive layout. Always
+          cross-check with up-to-date forum information if the server balance changes.
+        </p>
+        <div class="hint">
+          Tip: Drop this file into a GitHub repo and enable GitHub Pages to turn it into a live,
+          shareable guide.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Fan rewrite • Based on Intensity’s original Corsair guide</span>
+  </footer>
+
+  <script>
+    const sections = [
+      {
+        id: "intro-corsair",
+        title: "1. What Is a Corsair?",
+        category: "Overview",
+        content: `
+          <p>
+            Corsairs are the 4th job evolution of the Gunslinger → Outlaw path in the Pirate branch.
+            They specialize in high single-target DPS with ranged gun attacks while piloting a
+            <strong>Battleship</strong>, supported by summons and a handful of supportive tools.
+          </p>
+          <p>
+            In MapleRoyals, Corsairs are known for extremely high potential damage, but that damage
+            is gated behind good positioning, ship management, and avoiding unnecessary hits so your
+            boat stays alive. When played correctly, they can challenge or surpass many other
+            endgame DPS classes.
+          </p>
+          <h3>Core Themes of the Class</h3>
+          <ul>
+            <li>Long-range sharpshooter with fast, high-multiplier skills.</li>
+            <li>Relies heavily on <strong>Battleship</strong> uptime for peak damage.</li>
+            <li>Rewarding for players who like technical positioning and bossing.</li>
+            <li>Fragile – you must dodge well or your ship and your HP will suffer.</li>
+          </ul>
+        `
+      },
+      {
+        id: "pros-cons",
+        title: "2. Pros & Cons",
+        category: "Overview",
+        content: `
+          <h3>Pros</h3>
+          <ul>
+            <li>One of the highest single-target DPS classes in the game when played optimally.</li>
+            <li>Long attack range allows you to stay at safer spots in many bosses.</li>
+            <li>Battleship adds a unique playstyle and visual flair.</li>
+            <li>Good party utility from skills like <strong>Recoil Shot</strong> mobility and
+              <strong>Hypnotize</strong> (in some scenarios).</li>
+            <li>Summons can help with extra damage and mob control.</li>
+          </ul>
+
+          <h3>Cons</h3>
+          <ul>
+            <li>High mechanical difficulty – positioning mistakes are punished hard.</li>
+            <li>Battleship has its own HP pool; if it breaks, you lose your strongest skills until it repairs.</li>
+            <li>Very reliant on avoiding damage; you can’t just face-tank attacks.</li>
+            <li>Requires decent funding and gear to shine in endgame bossing.</li>
+            <li>Training can feel clunky until you get your 4th job skill set online.</li>
+          </ul>
+        `
+      },
+      {
+        id: "ap-builds",
+        title: "3. AP Builds (Stats)",
+        category: "Builds",
+        content: `
+          <p>
+            Corsair AP builds are centered on <strong>DEX</strong> as the main offensive stat, with
+            <strong>STR</strong> as a secondary stat to meet weapon and equipment requirements.
+            INT is only used if you choose to HP wash.
+          </p>
+
+          <h3>Standard Build (Recommended)</h3>
+          <ul>
+            <li>Put most of your AP into <strong>DEX</strong>.</li>
+            <li>Raise <strong>STR</strong> as needed to equip your guns and armor.</li>
+            <li>
+              Over time, shift more STR into gear instead of base STR (e.g. STR on overall and
+              accessories), so your base STR can stay relatively low.
+            </li>
+          </ul>
+          <p>
+            In practice, many players aim for just enough total STR (base + gear) to wear their
+            endgame gun and equips, then dump the rest into DEX for maximum range.
+          </p>
+
+          <h3>Low-STR / “Washed” Build</h3>
+          <p>
+            If you plan to wash heavily, you might add base INT early on and delay some DEX to
+            gain extra MP. This slows down your early damage but leads to higher HP later.
+          </p>
+          <ul>
+            <li>Temporarily add INT (base + gear) as needed for your HP goal.</li>
+            <li>Keep STR still just high enough for equips.</li>
+            <li>Once washing is done, reset excess INT back into DEX.</li>
+          </ul>
+
+          <h3>“Tanky” or Casual Build</h3>
+          <p>
+            You can also opt to have a bit more base STR than the bare minimum and maybe a little
+            less washing. This sacrifices some damage for easier gearing and a more forgiving HP pool.
+          </p>
+          <p>
+            Regardless of variant, the formula is simple: <strong>DEX for damage, STR for requirements,
+            INT only for washing.</strong>
+          </p>
+        `
+      },
+      {
+        id: "sp-1-2",
+        title: "4. 1st & 2nd Job SP Build (Pirate → Gunslinger)",
+        category: "Skills",
+        content: `
+          <p>
+            Your early progression is Pirate → Gunslinger. These stages set up your basic gun attacks
+            and mobility, but the real “Corsair feeling” only kicks in later.
+          </p>
+
+          <h3>1st Job: Pirate</h3>
+          <ul>
+            <li>Get 1 point in <strong>Double Shot</strong> early as your main attack.</li>
+            <li>Max <strong>Double Shot</strong> for strong single-target damage.</li>
+            <li>Invest in <strong>Bullet Time</strong> for accuracy and avoid.</li>
+            <li>Pick up <strong>Dash</strong> if you like the mobility, but it’s not mandatory.</li>
+          </ul>
+
+          <h3>2nd Job: Gunslinger Priorities</h3>
+          <ul>
+            <li>Put 1 point into <strong>Invisible Shot</strong> or <strong>Gun Mastery</strong> early.</li>
+            <li>Max <strong>Gun Mastery</strong> to stabilize your range.</li>
+            <li>Max <strong>Gun Booster</strong> for attack speed.</li>
+            <li>Level <strong>Invisible Shot</strong> as your primary mobbing tool.</li>
+            <li>Pick up <strong>Recoil Shot</strong> for mobility and positioning.</li>
+            <li>Fill in remaining passive skills and utility afterward.</li>
+          </ul>
+          <p>
+            The goal of 2nd job is to make training smooth with a fast, stable ranged attack and
+            comfortable movement tools.
+          </p>
+        `
+      },
+      {
+        id: "sp-3rd",
+        title: "5. 3rd Job SP Build (Outlaw)",
+        category: "Skills",
+        content: `
+          <p>
+            Outlaw builds on the Gunslinger base and introduces better mobbing and stronger single-target
+            attacks, preparing you for the Corsair transition.
+          </p>
+
+          <h3>Key 3rd Job Skills</h3>
+          <ul>
+            <li><strong>Burst Fire</strong> – core single-target attack upgrade.</li>
+            <li><strong>Octopus</strong> – deployable summon for extra damage/aggro.</li>
+            <li><strong>Gaviota</strong> – flying summon that bombs enemies.</li>
+            <li><strong>Ice Splitter</strong> – elemental mobbing (if available in your version).</li>
+            <li><strong>Homing Beacon</strong> (if present) – utility boost vs bosses.</li>
+          </ul>
+
+          <h3>Common SP Priority</h3>
+          <ul>
+            <li>Max <strong>Burst Fire</strong> first – you’ll be spamming this a lot.</li>
+            <li>Invest in <strong>Octopus</strong> and <strong>Gaviota</strong> for extra damage.</li>
+            <li>Level up any elemental or mobbing skills you find effective on your server.</li>
+            <li>Fill in passives and utility once core DPS skills are covered.</li>
+          </ul>
+
+          <p>
+            Outlaw is a bridge stage; good SP allocation here makes early Corsair life less painful,
+            but the really defining skills arrive at 4th job.
+          </p>
+        `
+      },
+      {
+        id: "sp-4th",
+        title: "6. 4th Job SP Build (Corsair)",
+        category: "Skills",
+        content: `
+          <p>
+            At 4th job you become a true Corsair. Your gameplay revolves around
+            <strong>Battleship</strong>, <strong>Battleship Cannon</strong>,
+            <strong>Battleship Torpedo</strong>, and your summons. Managing boat uptime
+            and avoiding damage becomes your main focus.
+          </p>
+
+          <h3>Core Corsair Skills</h3>
+          <ul>
+            <li><strong>Battleship</strong> – summons your ship; core to your damage rotation.</li>
+            <li><strong>Battleship Cannon</strong> – primary single-target attack while on the ship.</li>
+            <li><strong>Battleship Torpedo</strong> – strong mobbing tool from the ship.</li>
+            <li><strong>Air Strike</strong> – AoE artillery support skill in some situations.</li>
+            <li><strong>Rapid Fire</strong> – non-ship sustained attack, used when ship is down.</li>
+            <li><strong>Bullseye / Homing Beacon</strong> – improves bossing efficiency.</li>
+          </ul>
+
+          <h3>Typical SP Priority Route</h3>
+          <ul>
+            <li>Get at least 1 point in <strong>Battleship</strong> as soon as possible.</li>
+            <li>Max <strong>Battleship</strong> early; more levels = more ship HP and uptime.</li>
+            <li>Max <strong>Battleship Cannon</strong> for your main DPS.</li>
+            <li>Max <strong>Battleship Torpedo</strong> for mobbing and multi-target fights.</li>
+            <li>Invest in <strong>Homing Beacon / Bullseye</strong> for boss focus and damage boost.</li>
+            <li>Level <strong>Rapid Fire</strong> for times when the ship is down.</li>
+            <li>Fill in <strong>Air Strike</strong> and other utility skills last.</li>
+          </ul>
+
+          <p>
+            Exact ordering can shift depending on your server’s skill layout and what content you
+            run most, but maximizing Battleship + Cannon/Torpedo is almost always top priority.
+          </p>
+        `
+      },
+      {
+        id: "mechanics-battleship",
+        title: "7. Mechanics – Battleship & Boat HP",
+        category: "Mechanics",
+        content: `
+          <p>
+            Battleship is effectively a second HP bar tied to your Corsair’s damage output. Understanding
+            how ship HP works is critical if you want consistent DPS.
+          </p>
+
+          <h3>How Battleship HP Works (Conceptually)</h3>
+          <ul>
+            <li>Your ship has its own HP value that increases with skill level.</li>
+            <li>Each time you take a hit while on the ship, your ship loses HP.</li>
+            <li>When ship HP reaches zero, the ship “breaks” and you lose access to ship skills
+              for a cooldown period.</li>
+            <li>Once the cooldown is over, you can summon Battleship again at full ship HP.</li>
+          </ul>
+
+          <p>
+            This means every avoid, dodge, or reposition that prevents receiving damage
+            directly increases your effective uptime and total DPS over the course of
+            a boss fight.
+          </p>
+
+          <h3>Practical Implications</h3>
+          <ul>
+            <li>Don’t facetank if you can simply reposition or duck an attack.</li>
+            <li>Learn boss patterns so you can pre-emptively move your ship out of harm’s way.</li>
+            <li>When you know a large unavoidable hit is coming, you can briefly dismount or be
+              ready to accept a short period without the ship.</li>
+          </ul>
+
+          <p>
+            Good Corsairs think about “ship HP management” the same way other classes think about
+            potion management or cooldown rotations.
+          </p>
+        `
+      },
+      {
+        id: "mechanics-rotation",
+        title: "8. Damage Rotation & Skill Flow",
+        category: "Mechanics",
+        content: `
+          <p>
+            Optimal Corsair DPS is more than just holding one button. You’ll switch between
+            several skills depending on whether you are on the ship, whether the boss has
+            multiple hitboxes, and how safe your position is.
+          </p>
+
+          <h3>Basic Single-Target Flow</h3>
+          <ul>
+            <li>Summon <strong>Battleship</strong>.</li>
+            <li>Use <strong>Battleship Cannon</strong> as your main attack on stationary bosses.</li>
+            <li>
+              Maintain any debuffs or beacons (e.g. <strong>Homing Beacon/Bullseye</strong>) to
+              keep accuracy and targeting optimized.
+            </li>
+            <li>
+              If Battleship breaks, swap to <strong>Rapid Fire</strong> until it comes off
+              cooldown, then resummon.
+            </li>
+          </ul>
+
+          <h3>Multi-Target / Arm Fights</h3>
+          <ul>
+            <li>Use <strong>Battleship Torpedo</strong> when multiple targets are stacked.</li>
+            <li>Weave Torpedo and Cannon depending on which skill yields more effective DPS.</li>
+            <li>On arm bosses like Zakum, position so Torpedo hits as many arms as possible.</li>
+          </ul>
+
+          <h3>Summons & Utility</h3>
+          <ul>
+            <li>Keep <strong>Octopus</strong> and <strong>Gaviota</strong> up when they add value.</li>
+            <li>Use <strong>Recoil Shot</strong> or similar skills for repositioning.</li>
+            <li>In niche cases, <strong>Air Strike</strong> can help clear or soften adds.</li>
+          </ul>
+        `
+      },
+      {
+        id: "bossing",
+        title: "9. Bossing as a Corsair",
+        category: "Bossing",
+        content: `
+          <p>
+            Bossing is where Corsairs really shine. Your damage potential is extremely high, but
+            you have to earn it through smart positioning and ship management.
+          </p>
+
+          <h3>General Bossing Tips</h3>
+          <ul>
+            <li>Always enter bosses with full bullets, ship off cooldown, and buffs ready.</li>
+            <li>Stay as far as practical from the boss while remaining in range.</li>
+            <li>Learn safe platforms and “sweet spots” for each boss.</li>
+            <li>Keep an eye on incoming projectiles or attacks that can chunk your ship HP.</li>
+          </ul>
+
+          <h3>Examples</h3>
+          <ul>
+            <li>
+              <strong>Zakum:</strong> Fight from platforms where you minimize touch damage and
+              can hit arms consistently; use Torpedo on stacked arms, Cannon on the body.
+            </li>
+            <li>
+              <strong>Horntail:</strong> Use your range advantage to stay on safe platforms,
+              swapping between Cannon and Torpedo depending on head and wing positions.
+            </li>
+            <li>
+              <strong>Toad / other stationary bosses:</strong> Maximize Cannon uptime;
+              only reposition when absolutely needed to preserve ship HP.
+            </li>
+          </ul>
+
+          <p>
+            The better you get at reading boss animations and avoiding hits, the more you’ll see
+            your damage numbers climb compared to less experienced Corsairs.
+          </p>
+        `
+      },
+      {
+        id: "equipment",
+        title: "10. Gear Progression & Bullets",
+        category: "Equipment",
+        content: `
+          <p>
+            Corsairs use guns and bullets instead of bows/arrows. Your key gear pieces drive your
+            DPS: gun attack, glove attack, cape attack, and enough stats to maintain low base STR.
+          </p>
+
+          <h3>Early Game</h3>
+          <ul>
+            <li>Use any higher attack gun you can reasonably equip.</li>
+            <li>Basic DEX gear – bathrobe with DEX scrolls, simple DEX earrings, etc.</li>
+            <li>Cheap attack gloves (5–7 att) if you can get them.</li>
+          </ul>
+
+          <h3>Mid Game</h3>
+          <ul>
+            <li>Move into stronger guns (e.g. Infinity or level 80+ guns) as available.</li>
+            <li>Work towards 8–10 att gloves or Stormcasters.</li>
+            <li>Get a DEX or attack cape (PGC/PAC) and better DEX top/bottom or overall.</li>
+            <li>Use <strong>Silver/Gold/Steel bullets</strong> or any upgraded bullet type your server offers.</li>
+          </ul>
+
+          <h3>Endgame Goals</h3>
+          <ul>
+            <li>High attack endgame gun.</li>
+            <li>10+ attack glove, 8+ attack cape, and solid attack shoes.</li>
+            <li>Dex-heavy helm (Zakum/Scar/HT helms) and strong face/eye accessories.</li>
+            <li>High stat pendant (Dep Star, Horntail Pendant, etc.).</li>
+          </ul>
+
+          <p>
+            Balance between pure attack gear and enough STR on gear so you can keep base STR low
+            and invest more in DEX.
+          </p>
+        `
+      },
+      {
+        id: "hp-wash",
+        title: "11. HP Washing for Corsairs",
+        category: "Mechanics",
+        content: `
+          <p>
+            Corsairs are relatively fragile compared to some other classes. While not strictly
+            mandatory, <strong>HP washing</strong> is popular among Corsairs to survive harsh
+            bosses more comfortably.
+          </p>
+
+          <h3>Do I Have to Wash?</h3>
+          <p>
+            On a casual path, you can get by with little or no washing if you avoid the most
+            dangerous content or play very carefully. For full endgame bossing and repeated
+            runs at things like Horntail or Toad, washing is strongly recommended.
+          </p>
+
+          <h3>Typical Approach</h3>
+          <ul>
+            <li>Add some base INT early on (or rely on high INT gear).</li>
+            <li>Level while wearing INT gear to gain extra MP per level.</li>
+            <li>Use AP Resets to turn extra MP into HP over time.</li>
+            <li>Eventually reset INT back into DEX when you are satisfied with your HP.</li>
+          </ul>
+
+          <p>
+            Exact HP targets depend on the server’s boss damage values and your comfort level,
+            but many Corsairs aim for HP high enough to survive key hits without relying solely
+            on perfect movement every time.
+          </p>
+        `
+      },
+      {
+        id: "math-info",
+        title: "12. Math & Efficiency Notes",
+        category: "Math & Info",
+        content: `
+          <p>
+            Intensity’s original guide dives deep into math for skill multipliers and DPS comparisons.
+            Here’s a simplified overview of the main ideas.
+          </p>
+
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>Battleship Cannon and Torpedo have excellent multipliers, especially with high attack gear.</li>
+            <li>Ship uptime is a multiplier on your DPS – fewer hits taken = more time on ship.</li>
+            <li>Extra attack on core pieces (gun, glove, cape) scales very well for Corsairs.</li>
+            <li>Better positioning that avoids knockback and ship hits often beats small gear upgrades.</li>
+          </ul>
+
+          <p>
+            If you want to go deep, you can plug in your own stats and skill levels into a DPS spreadsheet
+            or calculator and compare rotations like Cannon vs Rapid Fire during ship downtime.
+          </p>
+        `
+      },
+      {
+        id: "tips-links",
+        title: "13. General Tips & External Resources",
+        category: "Misc",
+        content: `
+          <h3>Gameplay Tips</h3>
+          <ul>
+            <li>Bind movement and repositioning skills to comfortable keys; you’ll use them constantly.</li>
+            <li>Practice boss fights on other characters or in parties to learn patterns before soloing as a Corsair.</li>
+            <li>Always keep track of Battleship cooldown and be ready for those “ship down” windows.</li>
+            <li>Don’t be afraid to pause attacking briefly if it saves you and your ship from heavy damage.</li>
+          </ul>
+
+          <h3>Resources</h3>
+          <p>
+            For detailed math, examples, and community discussion, check out Intensity’s “The Perfect Corsair”
+            guide and other modern Corsair threads on the MapleRoyals forums. This interactive page is meant
+            to complement, not replace, those resources.
+          </p>
+        `
+      },
+      {
+        id: "thanks",
+        title: "14. Thanks & Credits",
+        category: "Misc",
+        content: `
+          <p>
+            Huge thanks to <strong>Intensity</strong> for the original “The Perfect Corsair” guide and to all
+            the players who contributed feedback and numbers over time.
+          </p>
+          <p>
+            This interactive version is a rephrased, reorganized take on that work, designed to be easier to
+            browse while you’re theorycrafting or in-game.
+          </p>
+          <p>
+            If this helped you, consider hopping onto the forums, thanking the original author, and sharing
+            your own Corsair findings with the community.
+          </p>
+        `
+      }
+    ];
+
+    const tocList = document.getElementById("tocList");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const sectionContent = document.getElementById("sectionContent");
+
+    let activeSectionId = null;
+
+    // Strip HTML to plain text for search indexing
+    function stripHtml(html) {
+      const temp = document.createElement("div");
+      temp.innerHTML = html;
+      return (temp.textContent || temp.innerText || "").trim();
+    }
+
+    // Escape regex special characters in search term
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // Highlight search term in the HTML content
+    function highlightTerm(html, term) {
+      if (!term) return html;
+      const escaped = escapeRegExp(term);
+      const regex = new RegExp(`(${escaped})`, "gi");
+      return html.replace(regex, "<mark>$1</mark>");
+    }
+
+    // Precompute search text
+    sections.forEach(sec => {
+      const plain = stripHtml(sec.content);
+      sec.searchText = (sec.title + " " + plain).toLowerCase();
+    });
+
+    function renderTOC() {
+      tocList.innerHTML = "";
+
+      const cat = categoryFilter.value;
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = sections.filter(sec => {
+        const matchesCat = cat === "all" || sec.category === cat;
+        const matchesSearch = !term || sec.searchText.includes(term);
+        return matchesCat && matchesSearch;
+      });
+
+      filtered.forEach(sec => {
+        const li = document.createElement("li");
+        li.className = "toc-item";
+
+        const btn = document.createElement("button");
+        btn.className = "toc-button";
+        btn.dataset.sectionId = sec.id;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = sec.title;
+
+        const catSpan = document.createElement("span");
+        catSpan.textContent = sec.category;
+        catSpan.className = "cat";
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(catSpan);
+
+        btn.addEventListener("click", () => setActiveSection(sec.id));
+
+        li.appendChild(btn);
+        tocList.appendChild(li);
+      });
+
+      if (!activeSectionId && filtered.length > 0) {
+        setActiveSection(filtered[0].id, false);
+      }
+
+      if (filtered.length === 0) {
+        sectionContent.innerHTML = `
+          <h2>No sections found</h2>
+          <p class="meta">Try changing the category filter or search term.</p>
+        `;
+      }
+
+      updateActiveButton();
+    }
+
+    function setActiveSection(id, scroll = true) {
+      const sec = sections.find(s => s.id === id);
+      if (!sec) return;
+
+      activeSectionId = id;
+
+      const term = searchInput.value.trim();
+      const highlighted = highlightTerm(sec.content, term);
+
+      sectionContent.innerHTML = `
+        <h2>${sec.title}</h2>
+        <p class="meta">Category: ${sec.category}</p>
+        ${highlighted}
+      `;
+
+      if (scroll) {
+        sectionContent.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      updateActiveButton();
+    }
+
+    function updateActiveButton() {
+      const buttons = tocList.querySelectorAll(".toc-button");
+      buttons.forEach(btn => {
+        if (btn.dataset.sectionId === activeSectionId) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    categoryFilter.addEventListener("change", () => {
+      activeSectionId = null;
+      renderTOC();
+    });
+
+    searchInput.addEventListener("input", () => {
+      activeSectionId = null;
+      renderTOC();
+    });
+
+    // Initial render
+    renderTOC();
+  </script>
+</body>
+</html>

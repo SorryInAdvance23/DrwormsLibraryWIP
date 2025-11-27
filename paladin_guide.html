@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Comprehensive Paladin Guide (Interactive Rewrite)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: #020617;
+      color: #e5e7eb;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid rgba(148,163,184,0.4);
+      background: #020617;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    header p { font-size: 0.9rem; color: #9ca3af; }
+    header p small { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: #6b7280; }
+
+    .layout { display: flex; min-height: calc(100vh - 90px); }
+    .sidebar {
+      width: 280px; max-width: 100%;
+      border-right: 1px solid rgba(148,163,184,0.3);
+      padding: 1.25rem 1rem;
+      background: #020617;
+    }
+
+    .control-group { margin-bottom: 1rem; }
+    .control-group label {
+      display: block; font-size: 0.8rem; margin-bottom: 0.25rem; color: #9ca3af;
+    }
+    select,input[type="text"] {
+      width: 100%; padding: 0.4rem 0.5rem; border-radius: 0.375rem;
+      border: 1px solid #4b5563; background: #020617; color: #e5e7eb; font-size: 0.9rem;
+    }
+    select:focus,input[type="text"]:focus {
+      outline: none; border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56,189,248,0.45);
+    }
+
+    .toc-heading {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #6b7280; margin-bottom: 0.4rem; margin-top: 0.5rem;
+    }
+    .toc {
+      margin-top: 0.5rem; max-height: calc(100vh - 210px); overflow-y: auto;
+      border-top: 1px solid rgba(55,65,81,0.7); padding-top: 0.6rem;
+    }
+    .toc-list { list-style: none; }
+    .toc-item { margin-bottom: 0.25rem; }
+    .toc-button {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: #e5e7eb; font-size: 0.9rem; padding: 0.3rem 0.4rem; border-radius: 0.375rem;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toc-button span.cat {
+      font-size: 0.7rem; color: #9ca3af; text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .toc-button:hover { background: rgba(55,65,81,0.8); }
+    .toc-button.active { background: #38bdf8; color: #020617; }
+    .toc-button.active span.cat { color: #0b1120; }
+
+    /* CONTENT */
+    .content {
+      flex: 1; padding: 1.5rem 2rem; overflow-y: auto;
+      background: radial-gradient(circle at top,#111827 0,#020617 55%,#000 100%);
+    }
+    #sectionContent h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    #sectionContent .meta { font-size: 0.8rem; color: #9ca3af; margin-bottom: 0.9rem; }
+    #sectionContent p { margin-bottom: 0.7rem; color: #d1d5db; }
+    #sectionContent ul, #sectionContent ol { margin-left: 1.25rem; margin-bottom: 0.7rem; }
+    #sectionContent h3 { font-size: 1.15rem; margin-top: 0.9rem; margin-bottom: 0.4rem; }
+
+    mark {
+      background: #fbbf24; color: #111827;
+      padding: 0 0.05em; border-radius: 0.15em;
+    }
+
+    footer {
+      border-top:1px solid rgba(148,163,184,0.4);
+      padding:0.6rem 1.75rem;text-align:right;font-size:0.8rem;
+      color:#9ca3af;background:#020617;
+    }
+
+    @media(max-width:768px){
+      .layout{flex-direction:column;}
+      .sidebar{width:100%;border-right:none;border-bottom:1px solid rgba(148,163,184,0.3);}
+      .content{padding:1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Comprehensive Paladin Guide (Interactive Rewrite)</h1>
+  <p>A rewritten, enhanced, interactive version of the Paladin guide.</p>
+  <p><small>Based on Haplopelma’s original text — rewritten for clarity & legality.</small></p>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="control-group">
+      <label for="categoryFilter">Filter by category</label>
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option value="Overview">Overview</option>
+        <option value="Builds">Builds</option>
+        <option value="Skills">Skills</option>
+        <option value="Training">Training</option>
+        <option value="Mechanics">Mechanics</option>
+        <option value="Equipment">Equipment</option>
+        <option value="Bossing">Bossing</option>
+        <option value="Misc">Misc</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="searchInput">Search entire guide</label>
+      <input type="text" id="searchInput" placeholder="Blast, HH, ACB, BW, etc..." />
+    </div>
+
+    <div class="toc">
+      <div class="toc-heading">Table of Contents</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+  </aside>
+
+  <section class="content">
+    <article id="sectionContent">
+      <h2>Welcome to the Paladin Guide</h2>
+      <p class="meta">Category: Overview</p>
+      <p>Use the sidebar to navigate, filter, or search through every section of this guide with live highlighting.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Interactive rewrite • Credits to Haplopelma for the original guide structure</span>
+</footer>
+
+<script>
+/* ---------------------------------------------------------
+   SECTION CONTENT (ALL CLEAN-REWRITTEN)
+--------------------------------------------------------- */
+const sections = [
+
+{
+  id: "intro",
+  title: "1. Introduction to Paladin",
+  category: "Overview",
+  content: `
+    <p>At level 30, Warriors choose between Fighter, Spearman, or Page. While Page looks
+       unassuming early on, the Paladin it becomes is one of the most adaptable and flexible
+       attackers in the game. Paladins combine elemental damage, defensive power, party utility,
+       AoE skills, and strong 1v1 burst.</p>
+
+    <p>Their toolkit includes long-duration freezes, massive single-target damage, highly
+       efficient solo grinding, and superior bossing under the right conditions. To perform well,
+       Paladins must understand elemental weaknesses and adjust their attacks accordingly.</p>
+
+    <p>Elemental weakness references:</p>
+    <ul>
+      <li><a href="https://bbb.hidden-street.net/monster/element-weakness-list">Monster weaknesses</a></li>
+      <li><a href="https://royals.ms/forum/threads/4th-job-skill-changes.135025/#post-779636">Boss elemental notes</a></li>
+    </ul>
+  `
+},
+
+{
+  id: "proscons",
+  title: "2. Pros & Cons",
+  category: "Overview",
+  content: `
+    <h3>Pros</h3>
+    <ul>
+      <li>Extremely versatile</li>
+      <li>Highest single-target warrior DPS when optimized</li>
+      <li>Very tanky thanks to Guardian and Achilles</li>
+      <li>Great for both solo and party play</li>
+      <li>Low or no HP washing required</li>
+      <li>Leveling past 120 is smooth</li>
+      <li>Capable of 199,999 bursts with reasonable gear</li>
+      <li>Multiple viable weapon paths</li>
+    </ul>
+
+    <h3>Cons</h3>
+    <ul>
+      <li>Often misunderstood, leading to fewer party invites</li>
+      <li>Very weak in specific content (explained later)</li>
+      <li>70–120 is extremely rough</li>
+      <li>BW weapons are scarce; may need to self-scroll</li>
+      <li>Some parties expect higher HP for SED roles</li>
+      <li>ACB’s small range requires practice</li>
+      <li>Must learn elemental weakness charts</li>
+      <li>Lower mobility than other melee attackers</li>
+    </ul>
+  `
+},
+
+{
+  id: "bwvsw",
+  title: "3. Blunt Weapon vs Sword",
+  category: "Mechanics",
+  content: `
+    <p>The debate of BW vs Sword is endless. The truth is: both are viable. DPS charts do not
+       reflect real-world performance, where elements, positioning, and encounter flow matter more.</p>
+
+    <p>The original author tested fully optimized BW and Sword builds and compared them across
+       content. Their full analysis (partially satirical but mathematically grounded) is here:</p>
+
+    <ul>
+      <li><a href="https://royals.ms/forum/threads/sword-vs-bw-an-essay-on-the-futility-of-dps.159790/#post-940855">
+          A satirical but accurate breakdown
+      </a></li>
+      <li><a href="https://royals.ms/forum/threads/the...eapons-data-included.53212/page-2#post-527262">
+          Chrizz’s combat math
+      </a></li>
+      <li><a href="https://royals.ms/forum/threads/effectiveness-of-speed-infusion.105994/">
+          Speed Infusion weapon speed analysis
+      </a></li>
+    </ul>
+
+    <p>Weapon choice influences budget, availability, and flexibility if you plan to make a Hero.</p>
+  `
+},
+
+{
+  id: "ap",
+  title: "4. AP Builds",
+  category: "Builds",
+  content: `
+    <h3>Dexless</h3>
+    <p>Not recommended. Accuracy issues make leveling painful unless heavily funded.</p>
+
+    <h3>Low DEX (Recommended)</h3>
+    <p>Put ~23 base DEX (you reach this by 200 anyway). Supplement with gear. Smooth leveling with
+       minimal range loss.</p>
+
+    <h3>Full DEX</h3>
+    <p>Good for beginners. Add ~1 DEX every 2 levels early on. Maple weapons help accuracy greatly.</p>
+
+    <p>You can always remove excess DEX with AP resets later on.</p>
+  `
+},
+
+{
+  id: "prepaladin",
+  title: "5. SP Builds (Before Paladin)",
+  category: "Skills",
+  content: `
+    <h3>1st Job — Swordsman</h3>
+    <ol>
+      <li>Max Improve Max HP</li>
+      <li>Power Strike</li>
+      <li>Slash Blast</li>
+      <li>Endure / HP Recovery</li>
+    </ol>
+
+    <h3>2nd Job — Page</h3>
+    <ol>
+      <li>Mastery (for chosen weapon)</li>
+      <li>Booster</li>
+      <li>Power Guard</li>
+      <li>Threaten stays at lvl 3</li>
+      <li>Extra points into second mastery or 1st job leftovers</li>
+    </ol>
+
+    <h3>3rd Job — White Knight</h3>
+    <p>Focus on elements. You MUST max all three charges (based on weapon type) by level 99.</p>
+
+    <h3>Recommended Order</h3>
+    <ol>
+      <li>Lightning Charge (best early grind)</li>
+      <li>Fire Charge</li>
+      <li>Ice Charge</li>
+      <li>Total Crash</li>
+      <li>Charged Blow</li>
+      <li>MP Recovery (VERY important for bossing)</li>
+    </ol>
+
+    <p>Avoid Shield Mastery — it provides no meaningful benefits.</p>
+  `
+},
+
+{
+  id: "paladinsp",
+  title: "6. SP Builds (Paladin)",
+  category: "Skills",
+  content: `
+    <h3>Mandatory Level 120 Setup</h3>
+    <ul>
+      <li>1 ACB</li>
+      <li>1 Heaven’s Hammer</li>
+      <li>1 Rush</li>
+    </ul>
+
+    <p>Skill quests reference: 
+      <a href="https://royals.ms/forum/threads/4th-job-skill-mastery-book-guide.16552/">4th job skill guide</a>.
+    </p>
+
+    <h3>A) Standard Balanced Build</h3>
+    <ol>
+      <li>ACB → Rush → HH (initial)</li>
+      <li>Max ACB</li>
+      <li>Max Blast</li>
+      <li>Max Stance</li>
+      <li>Max Holy Charge</li>
+      <li>Max Heaven’s Hammer</li>
+      <li>Rush 20</li>
+      <li>Defensive skills (Achilles / Guardian)</li>
+    </ol>
+
+    <h3>B) Grinding Build</h3>
+    <ol>
+      <li>ACB → Rush → HH</li>
+      <li>Max HH</li>
+      <li>Max Rush</li>
+      <li>Max ACB</li>
+      <li>Max Blast</li>
+      <li>Max Stance</li>
+      <li>Max Holy</li>
+      <li>Defensive skills</li>
+    </ol>
+
+    <h3>C) Bossing Build</h3>
+    <ol>
+      <li>ACB → Rush → HH</li>
+      <li>Max Blast</li>
+      <li>Max Stance</li>
+      <li>Max ACB</li>
+      <li>Max HH</li>
+      <li>Max Holy</li>
+      <li>Max Rush</li>
+      <li>Defensive skills</li>
+    </ol>
+  `
+},
+
+{
+  id: "tips",
+  title: "7. Tips and Tricks",
+  category: "Misc",
+  content: `
+    <ul>
+      <li>Scroll leveling gear with Accuracy</li>
+      <li>Get a Zakum Helmet ASAP</li>
+      <li>Attend Zak frequently until you get ACB</li>
+      <li>Try to get good KPQ shoes</li>
+      <li>CPQ1 & CPQ2 are top-tier EXP</li>
+      <li>Use NLC Accuracy pots</li>
+      <li>Scroll a DEX overall (~18–20 DEX)</li>
+      <li>Use Maple weapons for accuracy</li>
+      <li>Scroll an Accuracy Face Accessory</li>
+      <li>Use 3 pets with Speed scrolls to hit 140 speed</li>
+      <li>Party with a Bucc for SI and stance stability</li>
+    </ul>
+  `
+},
+
+{
+  id: "training",
+  title: "8. Training Guide",
+  category: "Training",
+  content: `
+    <h3>1–20</h3>
+    <ul><li>Kerning Blue Slimes</li></ul>
+
+    <h3>21–30</h3>
+    <ul>
+      <li>KPQ</li>
+      <li>Ludi Teddy Bears</li>
+    </ul>
+
+    <h3>30–50</h3><ul><li>CPQ1</li></ul>
+    <h3>51–70</h3><ul><li>CPQ2</li></ul>
+    <h3>70–80</h3><ul><li>Pirate PQ</li></ul>
+    <h3>75–90</h3><ul><li>Gobies</li></ul>
+
+    <h3>90–120</h3>
+    <ul>
+      <li>Headless Horseman</li>
+      <li>Vikings / Grim Phantoms</li>
+      <li>Questing</li>
+      <li>Temple of Time progression</li>
+      <li>Himes</li>
+    </ul>
+
+    <h3>120+</h3>
+    <ul>
+      <li>Temple of Time</li>
+      <li>Neo Tokyo (Mavericks)</li>
+      <li>Papulatus</li>
+      <li>Bigfoot</li>
+      <li>Shaolin 145+</li>
+      <li>HT 155+</li>
+      <li>Bodyguards + The Boss</li>
+      <li>Toad 175+</li>
+      <li>Krex / Zakum</li>
+      <li>CWKPQ 125+</li>
+    </ul>
+  `
+},
+
+{
+  id: "badspots",
+  title: "9. Places Where Paladin Sucks",
+  category: "Mechanics",
+  content: `
+    <h3>CWKPQ Boss Stage</h3>
+    <p>Each Warrior boss has different weaknesses → ACB becomes inconsistent.</p>
+
+    <h3>Zakum Arms</h3>
+    <p>Very bad for Paladins. Heroes and DKs cleave multiple arms reliably.
+       ACB may hit 4 arms… or only 1.</p>
+
+    <h3>Scarlion / Targa</h3>
+    <p>Opposite weaknesses make ACB inconsistent. Best solution: kill one boss at a time.</p>
+  `
+},
+
+{
+  id: "equipment",
+  title: "10. Equipment",
+  category: "Equipment",
+  content: `
+    <h3>Important Notes</h3>
+    <ul>
+      <li>Sword is ideal if planning to also make a Hero</li>
+      <li>BW gear is cheaper (cheap scrolls & cheap Skulls)</li>
+      <li>Perfect 1H gear is very expensive (17 slots to perfect)</li>
+      <li>30 ATT Shields are extremely rare</li>
+    </ul>
+
+    <h3>Budget Ranking</h3>
+    <ol>
+      <li>Crushed Skull + Shield (cheapest)</li>
+      <li>1H Sword + Shield</li>
+      <li>2H Sword (most expensive)</li>
+    </ol>
+
+    <h3>Perfect Weapon Cost Ranking</h3>
+    <ol>
+      <li>Cheapest: 2H Sword</li>
+      <li>Mid: 1H BW + Shield</li>
+      <li>Most Expensive: 1H Sword + Shield</li>
+    </ol>
+
+    <h3>Recommended Budget Goals</h3>
+    <ul>
+      <li>140–145 ATT Crushed Skull</li>
+      <li>20 ATT Shield</li>
+      <li>32-stat Neos top</li>
+      <li>9–12 DEX pants (9/20 female)</li>
+      <li>10 ATT cape</li>
+      <li>7 ATT shoes</li>
+      <li>15 ATT gloves</li>
+    </ul>
+
+    <h3>Weapon Benchmarks</h3>
+    <ul>
+      <li>2H Sword: ~130 ATT</li>
+      <li>1H Sword: 120–125 ATT Flame Sword / ~133 ATT Sparta</li>
+    </ul>
+  `
+},
+
+{
+  id: "bossing",
+  title: "11. Bossing",
+  category: "Bossing",
+  content: `
+    <p>Paladins excel in bossing due to high elemental 1v1 damage and excellent tankiness.</p>
+
+    <h3>General Bossing Advice</h3>
+    <ul>
+      <li>Always use the correct elemental charge</li>
+      <li>Blast for all single-target phases</li>
+      <li>HH for multi-part windows</li>
+      <li>Stance is required for consistent uptime</li>
+    </ul>
+
+    <h3>Boss Examples</h3>
+    <p><strong>Zakum:</strong> Rough at arms, incredible on body.</p>
+    <p><strong>Horntail:</strong> Use Holy Charge; Blast is extremely strong.</p>
+    <p><strong>Bodyguards / The Boss / Toad:</strong> Paladins are extremely safe and powerful.</p>
+  `
+},
+
+{
+  id: "thanks",
+  title: "12. Special Thanks",
+  category: "Misc",
+  content: `
+    <p>Special thanks to the original Paladin theorycrafters, testers, and players whose
+       analyses, SI testing, weapon comparisons, and calculations contributed to the
+       development of this guide.</p>
+  `
+}
+
+];
+
+/* ---------------------------------------------------------
+   SEARCH / FILTER / TOC SYSTEM
+--------------------------------------------------------- */
+const tocList = document.getElementById("tocList");
+const categoryFilter = document.getElementById("categoryFilter");
+const searchInput = document.getElementById("searchInput");
+const sectionContent = document.getElementById("sectionContent");
+let activeSectionId = null;
+
+function stripHtml(html){
+    const t=document.createElement("div");
+    t.innerHTML=html;
+    return t.textContent||"";
+}
+function escapeRegExp(str){
+    return str.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+}
+function highlight(html,term){
+    if(!term) return html;
+    const r=new RegExp(`(${escapeRegExp(term)})`,"gi");
+    return html.replace(r,"<mark>$1</mark>");
+}
+
+sections.forEach(s=>{
+  s.searchBlob=(s.title+" "+stripHtml(s.content)).toLowerCase();
+});
+
+function renderTOC(){
+  tocList.innerHTML="";
+  const cat=categoryFilter.value;
+  const term=searchInput.value.toLowerCase().trim();
+
+  const filtered=sections.filter(sec=>{
+    const matchCat=(cat==="all"||sec.category===cat);
+    const matchSearch=!term||sec.searchBlob.includes(term);
+    return matchCat&&matchSearch;
+  });
+
+  filtered.forEach(sec=>{
+    const li=document.createElement("li");
+    li.className="toc-item";
+
+    const btn=document.createElement("button");
+    btn.className="toc-button";
+    btn.dataset.sectionId=sec.id;
+
+    btn.innerHTML=`
+      <span>${sec.title}</span>
+      <span class="cat">${sec.category}</span>
+    `;
+
+    btn.onclick=()=>loadSection(sec.id);
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  if(!activeSectionId && filtered.length>0){
+    loadSection(filtered[0].id);
+  }
+
+  updateActiveButtons();
+}
+
+function loadSection(id){
+  const sec=sections.find(s=>s.id===id);
+  if(!sec) return;
+  activeSectionId=id;
+
+  const term=searchInput.value.trim();
+  sectionContent.innerHTML=`
+    <h2>${sec.title}</h2>
+    <p class="meta">Category: ${sec.category}</p>
+    ${highlight(sec.content,term)}
+  `;
+
+  updateActiveButtons();
+}
+
+function updateActiveButtons(){
+  const buttons=document.querySelectorAll(".toc-button");
+  buttons.forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.sectionId===activeSectionId);
+  });
+}
+
+/* EVENT LISTENERS */
+categoryFilter.addEventListener("change",()=>{
+  activeSectionId=null;
+  renderTOC();
+});
+searchInput.addEventListener("input",()=>{
+  activeSectionId=null;
+  renderTOC();
+});
+
+/* INITIALIZE */
+renderTOC();
+</script>
+
+</body>
+</html>
